@@ -1,4 +1,7 @@
 ---
+import ScheduleSwitcher from "@/components/sections/schedule/ScheduleSwitcher.astro";
+import SchedulePeriod from "@/components/ui/SchedulePeriod.astro";
+import { scheduleMeta } from "@/data/routes/schedule-meta";
 import PageLayout from "@/layouts/PageLayout.astro";
 import { getSection } from "@/utils/navigation";
 import type { GetStaticPaths } from "astro";
@@ -14,8 +17,30 @@ const tab = section.tabs.find((t) => t.slug === type);
 if (!tab) {
   throw new Error(`Вкладка "${type}" не найдена.`);
 }
+
+const { current, upcoming } = scheduleMeta;
 ---
 
-<PageLayout title={tab.label} description="123" sectionBase="/schedule">
-  <p>1</p>
+<PageLayout
+  title={tab.label}
+  description="Актуальное расписание по городу и району"
+  sectionBase="/schedule"
+>
+  <ScheduleSwitcher upcomingFrom={upcoming?.validFrom ?? null}>
+    <div slot="current" data-schedule-variant="current">
+      <SchedulePeriod validFrom={current.validFrom} validTo={current.validTo} />
+      <p>current</p>
+    </div>
+    {
+      upcoming !== null && (
+        <div slot="upcoming" data-schedule-variant="upcoming">
+          <SchedulePeriod
+            validFrom={upcoming.validFrom}
+            validTo={upcoming.validTo}
+          />
+          <p>upcoming</p>
+        </div>
+      )
+    }
+  </ScheduleSwitcher>
 </PageLayout>

@@ -1,0 +1,83 @@
+---
+import { formatDate } from "@/scripts/formatDate";
+import { Check } from "lucide-astro";
+
+interface Props {
+  upcomingFrom: string | null;
+}
+
+const { upcomingFrom } = Astro.props as Props;
+const upcomingLabel = upcomingFrom ? formatDate(new Date(upcomingFrom)) : null;
+
+const styleBtn = {
+  layout:
+    "group relative flex flex-1 items-center justify-between gap-3 rounded-md border border-transparent px-4 py-2 text-left focus-ring whitespace-nowrap",
+  colors: "text-foreground hover:bg-accent",
+  active: "aria-pressed:border-primary aria-pressed:bg-accent",
+};
+---
+
+<div data-schedule-root data-upcoming-from={upcomingFrom}>
+  {
+    upcomingLabel && (
+      <div
+        data-schedule-tabs
+        hidden
+        class="border-border bg-card flex flex-col gap-1 rounded-lg border p-1 sm:inline-flex sm:flex-row"
+        aria-label="Период действия расписания"
+        role="group"
+      >
+        <button
+          type="button"
+          data-schedule-tab="current"
+          aria-pressed="true"
+          class={
+            styleBtn.layout + " " + styleBtn.colors + " " + styleBtn.active
+          }
+        >
+          <span class="flex flex-col">
+            <span class="text-sm font-semibold">Текущее расписание</span>
+            <span class="text-banner-foreground-muted text-xs">
+              Действует сейчас
+            </span>
+          </span>
+          <Check
+            aria-hidden="true"
+            class="text-primary invisible size-4 group-aria-pressed:visible"
+          />
+        </button>
+        <button
+          type="button"
+          data-schedule-tab="upcoming"
+          aria-pressed="false"
+          class={
+            styleBtn.layout + " " + styleBtn.colors + " " + styleBtn.active
+          }
+        >
+          <span class="flex flex-col">
+            <span class="text-sm font-semibold">Новое расписание</span>
+            <span class="text-banner-foreground-muted text-xs">
+              Действует с {upcomingLabel}
+            </span>
+          </span>
+          <Check
+            aria-hidden="true"
+            class="text-primary invisible size-4 group-aria-pressed:visible"
+          />
+        </button>
+      </div>
+    )
+  }
+  <div class="mt-7">
+    <slot name="current" />
+    <slot name="upcoming" />
+  </div>
+</div>
+
+<script>
+  import { initScheduleSwitcher } from "@/scripts/initScheduleSwitcher";
+
+  document.addEventListener("astro:page-load", () => {
+    initScheduleSwitcher();
+  });
+</script>

@@ -1,0 +1,24 @@
+---
+import { formatPeriod } from "@/scripts/formatDate";
+
+interface Props {
+  validFrom: string;
+  validTo: string;
+}
+
+const { validFrom, validTo } = Astro.props as Props;
+const periodFormat = formatPeriod(validFrom, validTo);
+---
+
+<p class="text-banner-foreground-muted">
+  <span>Период действия расписания </span>
+  <span>
+    <time datetime={validFrom}>
+      {periodFormat.start}
+    </time>
+    <span> - </span>
+    <time datetime={validTo}>
+      {periodFormat.end}
+    </time>
+  </span>
+</p>
