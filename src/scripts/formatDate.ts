@@ -12,3 +12,12 @@ export function formatDate(date: Date): string {
 export function toISODate(date: Date): string {
   return date.toISOString().slice(0, 10);
 }
+
+export function formatPeriod(
+  start: string,
+  end: string,
+): { start: string; end: string } {
+  const formatStartDate = formatDate(new Date(start));
+  const formatEndDate = formatDate(new Date(end));
+  return { start: formatStartDate, end: formatEndDate };
+}
