@@ -1,6 +1,14 @@
 import { ISO_DATE_REGEX } from "@/scripts/isoDate";
 import { z } from "astro/zod";
 
+const datasetSchema = z.enum([
+  "winter1",
+  "spring",
+  "summer",
+  "autumn",
+  "winter2",
+]);
+
 const schedulePeriodSchema = z
   .object({
     validFrom: z
@@ -15,6 +23,7 @@ const schedulePeriodSchema = z
         message: "Дата окончания должна быть в формате ISO (YYYY-MM-DD)",
       })
       .refine((s) => !Number.isNaN(Date.parse(s))),
+    dataset: datasetSchema,
   })
   .refine((data) => data.validTo >= data.validFrom, {
     message: "Дата окончания должна быть не раньше даты начала",
@@ -30,7 +39,7 @@ const scheduleMetaSchema = z
       if (meta.upcoming === null) {
         return true;
       }
-      return meta.upcoming.validFrom >= meta.current.validTo;
+      return meta.upcoming.validFrom > meta.current.validTo;
     },
     {
       message:
@@ -40,9 +49,19 @@ const scheduleMetaSchema = z
 
 export type SchedulePeriod = z.infer<typeof schedulePeriodSchema>;
 
+export type Dataset = z.infer<typeof datasetSchema>;
+
 export type ScheduleMeta = z.infer<typeof scheduleMetaSchema>;
 
 export const scheduleMeta = scheduleMetaSchema.parse({
-  current: { validFrom: "2026-11-01", validTo: "2026-11-30" },
-  upcoming: { validFrom: "2026-12-01", validTo: "2026-12-31" },
+  current: {
+    validFrom: "2026-10-01",
+    validTo: "2026-10-31",
+    dataset: "autumn",
+  },
+  upcoming: {
+    validFrom: "2026-11-01",
+    validTo: "2026-12-31",
+    dataset: "winter1",
+  },
 });
