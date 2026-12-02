@@ -189,7 +189,192 @@
         "comment": null
       },
       {
-        "time": "20:00",
+        "time": "20:07",
+        "dayOfWeek": [],
+        "comment": null
+      }
+    ],
+    "departuresFromEnd": [],
+    "comments": []
+  },
+  {
+    "id": "68",
+    "number": "6л",
+    "name": "Вокзал - Вокзал (круговой)",
+    "isCircular": true,
+    "departuresFromStart": [
+      {
+        "time": "06:55",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "07:20",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "07:48",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "08:20",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "16:15",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "17:15",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "18:25",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "20:30",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "21:37",
+        "dayOfWeek": [],
+        "comment": null
+      }
+    ],
+    "departuresFromEnd": [],
+    "comments": []
+  },
+  {
+    "id": "69",
+    "number": "9 - 1",
+    "name": "Вокзал - ОКБ - Вокзал (круговой)",
+    "isCircular": true,
+    "departuresFromStart": [
+      {
+        "time": "07:34",
+        "dayOfWeek": [],
+        "comment": null
+      }
+    ],
+    "departuresFromEnd": [],
+    "comments": []
+  },
+  {
+    "id": "70",
+    "number": "9 - 2",
+    "name": "Вокзал - ОКБ - Вокзал (круговой)",
+    "isCircular": true,
+    "departuresFromStart": [
+      {
+        "time": "17:52",
+        "dayOfWeek": [],
+        "comment": null
+      }
+    ],
+    "departuresFromEnd": [],
+    "comments": []
+  },
+  {
+    "id": "71",
+    "number": "9",
+    "name": "Вокзал - Вокзал (круговой)",
+    "isCircular": true,
+    "departuresFromStart": [
+      {
+        "time": "08:58",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "09:25",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "10:25",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "11:28",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "12:20",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "13:10",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "14:15",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "15:20",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "16:25",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "18:00",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "19:45",
+        "dayOfWeek": [],
+        "comment": null
+      }
+    ],
+    "departuresFromEnd": [],
+    "comments": []
+  },
+  {
+    "id": "72",
+    "number": "9 л",
+    "name": "Вокзал - Вокзал (круговой)",
+    "isCircular": true,
+    "departuresFromStart": [
+      {
+        "time": "13:28",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "14:53",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "15:38",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "16:48",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "19:03",
         "dayOfWeek": [],
         "comment": null
       }
