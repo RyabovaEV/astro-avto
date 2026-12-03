@@ -39,7 +39,7 @@ const scheduleMetaSchema = z
       if (meta.upcoming === null) {
         return true;
       }
-      return meta.upcoming.validFrom > meta.current.validTo;
+      return meta.upcoming.validFrom >= meta.current.validTo;
     },
     {
       message:

@@ -7,9 +7,7 @@
     "departuresFromStart": [
       {
         "time": "07:15",
-        "dayOfWeek": [
-          "TUE"
-        ],
+        "dayOfWeek": ["TUE"],
         "comment": "р.д."
       },
       {
@@ -21,9 +19,7 @@
     "departuresFromEnd": [
       {
         "time": "08:17",
-        "dayOfWeek": [
-          "TUE"
-        ],
+        "dayOfWeek": ["TUE"],
         "comment": "р.д."
       },
       {
@@ -47,9 +43,7 @@
       },
       {
         "time": "07:30",
-        "dayOfWeek": [
-          "SAT"
-        ],
+        "dayOfWeek": ["SAT"],
         "comment": null
       },
       {
@@ -69,17 +63,12 @@
       },
       {
         "time": "16:30",
-        "dayOfWeek": [
-          "SAT"
-        ],
+        "dayOfWeek": ["SAT"],
         "comment": null
       },
       {
         "time": "17:30",
-        "dayOfWeek": [
-          "MON",
-          "WED"
-        ],
+        "dayOfWeek": ["MON", "WED"],
         "comment": null
       },
       {
@@ -96,9 +85,7 @@
       },
       {
         "time": "08:30",
-        "dayOfWeek": [
-          "SAT"
-        ],
+        "dayOfWeek": ["SAT"],
         "comment": null
       },
       {
@@ -118,17 +105,12 @@
       },
       {
         "time": "17:20",
-        "dayOfWeek": [
-          "SAT"
-        ],
+        "dayOfWeek": ["SAT"],
         "comment": null
       },
       {
         "time": "18:30",
-        "dayOfWeek": [
-          "MON",
-          "WED"
-        ],
+        "dayOfWeek": ["MON", "WED"],
         "comment": null
       },
       {
@@ -140,9 +122,7 @@
     "comments": [
       {
         "text": "из Глажево следуют по городу: ул. Ленинградская, пр. Ленина, ул. Нефтехимиков, ул. Строителей, пр. Победы со всеми остановками.",
-        "times": [
-          "21:07"
-        ]
+        "times": ["21:07"]
       }
     ]
   },
@@ -228,15 +208,7 @@
     "comments": [
       {
         "text": "на Кусино отправляются от Привокзальной площади с заездом на Садоводство – 2 (туда и обратно); в обратном направлении следуют по пр.Победы со всеми остановками.",
-        "times": [
-          "06:05",
-          "08:40",
-          "12:00",
-          "13:55",
-          "16:00",
-          "18:00",
-          "20:30"
-        ]
+        "times": ["06:05", "08:40", "12:00", "13:55", "16:00", "18:00", "20:30"]
       }
     ]
   },
@@ -440,9 +412,7 @@
     "comments": [
       {
         "text": "на Городище следует по городу: пр. Победы, ул. Строителей, ул. Нефтехимиков,\nпр.Ленина, пр.Победы со всеми остановками с заездом в Чирково (туда еж.; обратно вых.д.); в\nобратном направлении следуют по пр. Победы.",
-        "times": [
-          "07:30"
-        ]
+        "times": ["07:30"]
       }
     ]
   },
@@ -469,9 +439,7 @@
       },
       {
         "time": "20:10",
-        "dayOfWeek": [
-          "FRI"
-        ],
+        "dayOfWeek": ["FRI"],
         "comment": null
       }
     ],
@@ -668,11 +636,7 @@
     "comments": [
       {
         "text": "на Чирково следуют по городу: туда пр. Победы, ул. Строителей, ул.Нефтехимиков, пр. Ленина со всеми остановками ; обратно: пр. Победы, пр. Ленина, ул.Нефтехимиков, ул. Строителей, пр. Победы со всеми остановками.",
-        "times": [
-          "09:40",
-          "10:50",
-          "17:00"
-        ]
+        "times": ["09:40", "10:50", "17:00"]
       }
     ]
   },
@@ -694,9 +658,7 @@
       },
       {
         "time": "13:50",
-        "dayOfWeek": [
-          "THU"
-        ],
+        "dayOfWeek": ["THU"],
         "comment": null
       },
       {
@@ -713,9 +675,7 @@
       },
       {
         "time": "15:00",
-        "dayOfWeek": [
-          "THU"
-        ],
+        "dayOfWeek": ["THU"],
         "comment": null
       },
       {
@@ -742,9 +702,7 @@
     "comments": [
       {
         "text": "из Дубняг заезжают в Чирково; в обратном направлении следуют по пр. Победы со всеми остановками;",
-        "times": [
-          "07:00"
-        ]
+        "times": ["07:00"]
       }
     ]
   },
@@ -756,46 +714,34 @@
     "departuresFromStart": [
       {
         "time": "08:10",
-        "dayOfWeek": [
-          "FRI"
-        ],
+        "dayOfWeek": ["FRI"],
         "comment": null
       },
       {
         "time": "17:30",
-        "dayOfWeek": [
-          "SUN"
-        ],
+        "dayOfWeek": ["SUN"],
         "comment": null
       },
       {
         "time": "18:30",
-        "dayOfWeek": [
-          "FRI"
-        ],
+        "dayOfWeek": ["FRI"],
         "comment": null
       }
     ],
     "departuresFromEnd": [
       {
         "time": "09:30",
-        "dayOfWeek": [
-          "FRI"
-        ],
+        "dayOfWeek": ["FRI"],
         "comment": null
       },
       {
         "time": "18:40",
-        "dayOfWeek": [
-          "SUN"
-        ],
+        "dayOfWeek": ["SUN"],
         "comment": null
       },
       {
         "time": "19:50",
-        "dayOfWeek": [
-          "FRI"
-        ],
+        "dayOfWeek": ["FRI"],
         "comment": null
       }
     ],
@@ -809,50 +755,34 @@
     "departuresFromStart": [
       {
         "time": "08:10",
-        "dayOfWeek": [
-          "TUE",
-          "THU"
-        ],
+        "dayOfWeek": ["TUE", "THU"],
         "comment": null
       },
       {
         "time": "12:50",
-        "dayOfWeek": [
-          "SUN"
-        ],
+        "dayOfWeek": ["SUN"],
         "comment": null
       },
       {
         "time": "17:30",
-        "dayOfWeek": [
-          "TUE",
-          "THU"
-        ],
+        "dayOfWeek": ["TUE", "THU"],
         "comment": null
       }
     ],
     "departuresFromEnd": [
       {
         "time": "09:40",
-        "dayOfWeek": [
-          "TUE",
-          "THU"
-        ],
+        "dayOfWeek": ["TUE", "THU"],
         "comment": null
       },
       {
         "time": "14:18",
-        "dayOfWeek": [
-          "SUN"
-        ],
+        "dayOfWeek": ["SUN"],
         "comment": null
       },
       {
         "time": "19:00",
-        "dayOfWeek": [
-          "TUE",
-          "THU"
-        ],
+        "dayOfWeek": ["TUE", "THU"],
         "comment": null
       }
     ],
@@ -1007,45 +937,31 @@
     "departuresFromStart": [
       {
         "time": "08:20",
-        "dayOfWeek": [
-          "TUE",
-          "THU"
-        ],
+        "dayOfWeek": ["TUE", "THU"],
         "comment": null
       },
       {
         "time": "16:38",
-        "dayOfWeek": [
-          "TUE",
-          "THU"
-        ],
+        "dayOfWeek": ["TUE", "THU"],
         "comment": null
       }
     ],
     "departuresFromEnd": [
       {
         "time": "09:13",
-        "dayOfWeek": [
-          "TUE",
-          "THU"
-        ],
+        "dayOfWeek": ["TUE", "THU"],
         "comment": "*"
       },
       {
         "time": "17:25",
-        "dayOfWeek": [
-          "TUE",
-          "THU"
-        ],
+        "dayOfWeek": ["TUE", "THU"],
         "comment": null
       }
     ],
     "comments": [
       {
         "text": "в п. Будогощь следуют с заездом к больнице.",
-        "times": [
-          "09:13"
-        ]
+        "times": ["09:13"]
       }
     ]
   },
@@ -1062,13 +978,7 @@
       },
       {
         "time": "16:50",
-        "dayOfWeek": [
-          "MON",
-          "WED",
-          "FRI",
-          "SAT",
-          "SUN"
-        ],
+        "dayOfWeek": ["MON", "WED", "FRI", "SAT", "SUN"],
         "comment": null
       }
     ],
@@ -1080,22 +990,14 @@
       },
       {
         "time": "17:20",
-        "dayOfWeek": [
-          "MON",
-          "WED",
-          "FRI",
-          "SAT",
-          "SUN"
-        ],
+        "dayOfWeek": ["MON", "WED", "FRI", "SAT", "SUN"],
         "comment": null
       }
     ],
     "comments": [
       {
         "text": "в п. Будогощь следуют с заездом к больнице.",
-        "times": [
-          "07:50"
-        ]
+        "times": ["07:50"]
       }
     ]
   },
@@ -1107,49 +1009,31 @@
     "departuresFromStart": [
       {
         "time": "06:50",
-        "dayOfWeek": [
-          "MON",
-          "THU",
-          "SAT"
-        ],
+        "dayOfWeek": ["MON", "THU", "SAT"],
         "comment": null
       },
       {
         "time": "15:00",
-        "dayOfWeek": [
-          "MON",
-          "THU",
-          "SAT"
-        ],
+        "dayOfWeek": ["MON", "THU", "SAT"],
         "comment": null
       }
     ],
     "departuresFromEnd": [
       {
         "time": "07:38",
-        "dayOfWeek": [
-          "MON",
-          "THU",
-          "SAT"
-        ],
+        "dayOfWeek": ["MON", "THU", "SAT"],
         "comment": "*"
       },
       {
         "time": "15:50",
-        "dayOfWeek": [
-          "MON",
-          "THU",
-          "SAT"
-        ],
+        "dayOfWeek": ["MON", "THU", "SAT"],
         "comment": null
       }
     ],
     "comments": [
       {
         "text": "в п. Будогощь следуют с заездом к больнице.",
-        "times": [
-          "07:38"
-        ]
+        "times": ["07:38"]
       }
     ]
   },
@@ -1161,53 +1045,31 @@
     "departuresFromStart": [
       {
         "time": "06:55",
-        "dayOfWeek": [
-          "TUE",
-          "WED",
-          "FRI",
-          "SUN"
-        ],
+        "dayOfWeek": ["TUE", "WED", "FRI", "SUN"],
         "comment": "Заезд в Солоницы среда"
       },
       {
         "time": "15:00",
-        "dayOfWeek": [
-          "TUE",
-          "WED",
-          "FRI",
-          "SUN"
-        ],
+        "dayOfWeek": ["TUE", "WED", "FRI", "SUN"],
         "comment": "Могилево"
       }
     ],
     "departuresFromEnd": [
       {
         "time": "07:37",
-        "dayOfWeek": [
-          "TUE",
-          "WED",
-          "FRI",
-          "SUN"
-        ],
+        "dayOfWeek": ["TUE", "WED", "FRI", "SUN"],
         "comment": "*"
       },
       {
         "time": "15:35",
-        "dayOfWeek": [
-          "TUE",
-          "WED",
-          "FRI",
-          "SUN"
-        ],
+        "dayOfWeek": ["TUE", "WED", "FRI", "SUN"],
         "comment": null
       }
     ],
     "comments": [
       {
         "text": "в п. Будогощь следуют с заездом к больнице.",
-        "times": [
-          "07:37"
-        ]
+        "times": ["07:37"]
       }
     ]
   }
