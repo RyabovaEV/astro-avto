@@ -20,7 +20,7 @@ const formattedDeparture = departures.map(({ time, dayOfWeek, comment }) => ({
     <ul class="flex flex-wrap gap-x-4 gap-y-1">
       {formattedDeparture.map((item) => (
         <li class="flex items-baseline gap-1">
-          <span class="text-foreground font-semibold">{item.time}</span>
+          <span class="text-foreground font-medium">{item.time}</span>
           {item.note && (
             <span class="text-banner-foreground-muted text-xs">
               {item.note}

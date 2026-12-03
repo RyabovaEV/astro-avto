@@ -31,13 +31,13 @@ const cellClass =
 
 {
   hasRoutes ? (
-    <Card padding="none">
+    <Card padding="none" class="mt-4 mb-3">
       <table
         role="table"
         class="w-full border-collapse text-sm max-md:block md:table-fixed"
       >
         <caption class="sr-only">{caption}</caption>
-        <thead class="bg-secondary text-secondary-foreground max-md:sr-only">
+        <thead class="bg-accent text-secondary-foreground text-banner-foreground-muted text-xs font-semibold tracking-wide uppercase max-md:sr-only">
           <tr role="row">
             {columnHeaders.map((header, index) => (
               <th
@@ -67,7 +67,7 @@ const cellClass =
           {routes.map((route) => (
             <tr
               role="row"
-              class="even:bg-accent md:border-border max-md:block max-md:space-y-3 max-md:p-4 md:border-b"
+              class="even:bg-accent/40 md:border-border max-md:block max-md:space-y-3 max-md:p-4 md:border-b"
             >
               <th
                 role="rowheader"

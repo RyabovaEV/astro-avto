@@ -1,5 +1,6 @@
 ---
 import { formatPeriod } from "@/scripts/formatDate";
+import { CalendarDays } from "lucide-astro";
 
 interface Props {
   validFrom: string;
@@ -10,14 +11,17 @@ const { validFrom, validTo } = Astro.props as Props;
 const periodFormat = formatPeriod(validFrom, validTo);
 ---
 
-<p class="text-banner-foreground-muted">
-  <span>Период действия расписания </span>
+<p
+  class="text-banner-foreground-muted inline-flex items-center gap-2 px-4 py-2 text-sm"
+>
+  <CalendarDays class="text-primary size-4" aria-hidden="true" />
+  <span>Период действия расписания с</span>
   <span>
-    <time datetime={validFrom}>
+    <time datetime={validFrom} class="text-foreground font-medium">
       {periodFormat.start}
     </time>
-    <span> - </span>
-    <time datetime={validTo}>
+    <span> по </span>
+    <time datetime={validTo} class="text-foreground font-medium">
       {periodFormat.end}
     </time>
   </span>
