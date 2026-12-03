@@ -1,0 +1,119 @@
+---
+import type { Route } from "@/data/routes/routes";
+import DepartureCell from "./DepartureCell.astro";
+import Card from "@/components/ui/Card.astro";
+import { cn } from "@/utils/cn";
+
+interface Props {
+  routes: Route[];
+  caption: string;
+}
+
+const { routes, caption } = Astro.props as Props;
+
+const hasRoutes = routes.length > 0;
+
+const columnHeaders = [
+  "№",
+  "Название маршрута",
+  "Отправление",
+  "Отправление с конечной",
+] as const;
+
+const columnWidths = ["md:w-24", "md:w-1/4", "", ""] as const;
+
+const cellClass =
+  "px-4 py-3 align-top max-md:block max-md:p-0 " +
+  "max-md:before:mb-1 max-md:before:block max-md:before:text-xs " +
+  "max-md:before:uppercase max-md:before:text-banner-foreground-muted " +
+  "max-md:before:content-[attr(data-label)]";
+---
+
+{
+  hasRoutes ? (
+    <Card padding="none">
+      <table
+        role="table"
+        class="w-full border-collapse text-sm max-md:block md:table-fixed"
+      >
+        <caption class="sr-only">{caption}</caption>
+        <thead class="bg-secondary text-secondary-foreground max-md:sr-only">
+          <tr role="row">
+            {columnHeaders.map((header, index) => (
+              <th
+                role="columnheader"
+                scope="col"
+                class={cn(
+                  "px-4 py-3 text-left font-semibold",
+                  columnWidths[index],
+                )}
+              >
+                {index === 0 ? (
+                  <>
+                    <span aria-hidden="true">№</span>
+                    <span class="sr-only">Номер маршрута</span>
+                  </>
+                ) : (
+                  header
+                )}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody
+          role="rowgroup"
+          class="max-md:divide-border max-md:block max-md:divide-y"
+        >
+          {routes.map((route) => (
+            <tr
+              role="row"
+              class="even:bg-accent md:border-border max-md:block max-md:space-y-3 max-md:p-4 md:border-b"
+            >
+              <th
+                role="rowheader"
+                scope="row"
+                class="text-primary px-4 py-3 text-left align-top font-semibold max-md:block max-md:p-0 max-md:text-base"
+              >
+                {route.number}
+              </th>
+              <td
+                role="cell"
+                class="text-foreground px-4 py-3 align-top max-md:block max-md:p-0"
+              >
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <span class="max-md:font-semibold">{route.name}</span>
+                  {route.isCircular && (
+                    <span class="bg-secondary text-secondary-foreground rounded-sm px-2 py-0.5 text-xs font-semibold">
+                      Круговой
+                    </span>
+                  )}
+                </div>
+              </td>
+              {route.isCircular ? (
+                <td
+                  role="cell"
+                  colspan="2"
+                  data-label="Отправление"
+                  class="max-md:before:text-banner-foreground-muted px-4 py-3 align-top max-md:block max-md:p-0 max-md:before:mb-1 max-md:before:block max-md:before:text-xs max-md:before:uppercase max-md:before:content-[attr(data-label)]"
+                >
+                  <DepartureCell departures={route.departuresFromStart} />
+                </td>
+              ) : (
+                <>
+                  <td role="cell" data-label="Отправление" class={cellClass}>
+                    <DepartureCell departures={route.departuresFromStart} />
+                  </td>
+                  <td role="cell" data-label="Прибытие" class={cellClass}>
+                    <DepartureCell departures={route.departuresFromEnd} />
+                  </td>
+                </>
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </Card>
+  ) : (
+    <p>Расписание готовится</p>
+  )
+}

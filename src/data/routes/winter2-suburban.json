@@ -1,0 +1,918 @@
+[
+  {
+    "id": "73",
+    "number": "251",
+    "name": "Кириши - Черенцево",
+    "isCircular": false,
+    "departuresFromStart": [
+      {
+        "time": "07:15",
+        "dayOfWeek": ["SUN"],
+        "comment": "р.д."
+      }
+    ],
+    "departuresFromEnd": [
+      {
+        "time": "08:17",
+        "dayOfWeek": ["SUN"],
+        "comment": "р.д."
+      }
+    ],
+    "comments": []
+  },
+  {
+    "id": "74",
+    "number": "251б",
+    "name": "Кириши - Кладбище \"Мерятино\" - Черенцево",
+    "isCircular": false,
+    "departuresFromStart": [
+      {
+        "time": "12:50",
+        "dayOfWeek": [],
+        "comment": "р.д."
+      }
+    ],
+    "departuresFromEnd": [
+      {
+        "time": "14:00",
+        "dayOfWeek": [],
+        "comment": "р.д."
+      }
+    ],
+    "comments": [
+      {
+        "text": "отправляются от Привокзальной площади с заездом на городское кладбище «Мерятино» (туда и обратно); в обратном направлении следуют по пр. Победы со всеми остановками.",
+        "times": ["12:50"]
+      }
+    ]
+  },
+  {
+    "id": "75",
+    "number": "251а",
+    "name": "Кириши - Глажево",
+    "isCircular": false,
+    "departuresFromStart": [
+      {
+        "time": "05:50",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "07:30",
+        "dayOfWeek": ["SAT"],
+        "comment": null
+      },
+      {
+        "time": "15:30",
+        "dayOfWeek": [],
+        "comment": "р.д."
+      },
+      {
+        "time": "16:30",
+        "dayOfWeek": ["SAT"],
+        "comment": null
+      },
+      {
+        "time": "17:30",
+        "dayOfWeek": ["MON", "WED"],
+        "comment": null
+      },
+      {
+        "time": "20:15",
+        "dayOfWeek": [],
+        "comment": null
+      }
+    ],
+    "departuresFromEnd": [
+      {
+        "time": "06:35",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "08:30",
+        "dayOfWeek": ["SAT"],
+        "comment": null
+      },
+      {
+        "time": "16:15",
+        "dayOfWeek": [],
+        "comment": "р.д."
+      },
+      {
+        "time": "17:20",
+        "dayOfWeek": ["SAT"],
+        "comment": null
+      },
+      {
+        "time": "18:30",
+        "dayOfWeek": ["MON", "WED"],
+        "comment": null
+      },
+      {
+        "time": "21:07",
+        "dayOfWeek": [],
+        "comment": "*"
+      }
+    ],
+    "comments": [
+      {
+        "text": "из Глажево следуют по городу: ул. Ленинградская, пр. Ленина, ул. Нефтехимиков, ул. Строителей, пр. Победы со всеми остановками.",
+        "times": ["21:07"]
+      }
+    ]
+  },
+  {
+    "id": "76",
+    "number": "251в",
+    "name": "Кириши - Кладбище \"Мерятино\" - Глажево",
+    "isCircular": false,
+    "departuresFromStart": [
+      {
+        "time": "10:00",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "12:50",
+        "dayOfWeek": [],
+        "comment": "вых.д. кр.вс"
+      }
+    ],
+    "departuresFromEnd": [
+      {
+        "time": "10:40",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "13:45",
+        "dayOfWeek": [],
+        "comment": "вых.д. кр.вс"
+      }
+    ],
+    "comments": [
+      {
+        "text": "отправляются от Привокзальной площади с заездом на городское кладбище «Мерятино» (туда и обратно); в обратном направлении следуют по пр. Победы со всеми остановками.",
+        "times": ["10:00", "12:50"]
+      }
+    ]
+  },
+  {
+    "id": "77",
+    "number": "253а*",
+    "name": "Кириши - Садоводство-2 - Кусино",
+    "isCircular": false,
+    "departuresFromStart": [
+      {
+        "time": "06:05",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "08:40",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "12:00",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "13:55",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "16:00",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "18:00",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "20:30",
+        "dayOfWeek": [],
+        "comment": null
+      }
+    ],
+    "departuresFromEnd": [
+      {
+        "time": "06:35",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "09:21",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "12:30",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "14:30",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "16:30",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "18:35",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "21:00",
+        "dayOfWeek": [],
+        "comment": null
+      }
+    ],
+    "comments": [
+      {
+        "text": "на Кусино отправляются от Привокзальной площади с заездом на Садоводство – 2 (туда и обратно); в обратном направлении следуют по пр.Победы со всеми остановками.",
+        "times": ["06:05", "08:40", "12:00", "13:55", "16:00", "18:00", "20:30"]
+      }
+    ]
+  },
+  {
+    "id": "78",
+    "number": "254",
+    "name": "Кириши -Городище",
+    "isCircular": false,
+    "departuresFromStart": [
+      {
+        "time": "14:25",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "17:55",
+        "dayOfWeek": [],
+        "comment": null
+      }
+    ],
+    "departuresFromEnd": [
+      {
+        "time": "08:30",
+        "dayOfWeek": [],
+        "comment": "р.д."
+      },
+      {
+        "time": "15:10",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "18:40",
+        "dayOfWeek": [],
+        "comment": null
+      }
+    ],
+    "comments": []
+  },
+  {
+    "id": "79",
+    "number": "254г",
+    "name": "Кириши - Чирково - Городище",
+    "isCircular": false,
+    "departuresFromStart": [
+      {
+        "time": "07:30",
+        "dayOfWeek": [],
+        "comment": "*"
+      }
+    ],
+    "departuresFromEnd": [
+      {
+        "time": "08:30",
+        "dayOfWeek": [],
+        "comment": "вых.д."
+      }
+    ],
+    "comments": [
+      {
+        "text": "на Городище следует по городу: пр. Победы, ул. Строителей, ул. Нефтехимиков, пр.Ленина со всеми остановками с заездом в Чирково (туда еж.; обратно вых.д.); в обратном направлении следуют по пр. Победы со всеми остановками.",
+        "times": ["07:30"]
+      }
+    ]
+  },
+  {
+    "id": "80",
+    "number": "254а",
+    "name": "Кириши - Пчева",
+    "isCircular": false,
+    "departuresFromStart": [
+      {
+        "time": "06:20",
+        "dayOfWeek": [],
+        "comment": "р.д."
+      },
+      {
+        "time": "11:25",
+        "dayOfWeek": [],
+        "comment": "р.д."
+      },
+      {
+        "time": "16:10",
+        "dayOfWeek": [],
+        "comment": "р.д."
+      },
+      {
+        "time": "20:10",
+        "dayOfWeek": ["FRI"],
+        "comment": null
+      }
+    ],
+    "departuresFromEnd": [
+      {
+        "time": "06:50",
+        "dayOfWeek": [],
+        "comment": "р.д."
+      },
+      {
+        "time": "12:00",
+        "dayOfWeek": [],
+        "comment": "р.д."
+      },
+      {
+        "time": "16:45",
+        "dayOfWeek": [],
+        "comment": "р.д."
+      },
+      {
+        "time": "20:45",
+        "dayOfWeek": ["FRI"],
+        "comment": null
+      }
+    ],
+    "comments": []
+  },
+  {
+    "id": "81",
+    "number": "255*",
+    "name": "Кирищи - Будогощь",
+    "isCircular": false,
+    "departuresFromStart": [
+      {
+        "time": "06:05",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "07:25",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "10:00",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "13:00",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "14:45",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "16:55",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "17:35",
+        "dayOfWeek": [],
+        "comment": null
+      }
+    ],
+    "departuresFromEnd": [
+      {
+        "time": "07:00",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "08:25",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "11:00",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "14:00",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "15:55",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "18:00",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "18:50",
+        "dayOfWeek": [],
+        "comment": null
+      }
+    ],
+    "comments": [
+      {
+        "text": "все рейсы на Кириши следуют от площади по улицам: Советская, ул. Октябрьская, ул. Новая, с заездом к больнице и далее на Кириши, по прибытию в Кириши, следуют по пр. Героев, пр. Ленина, пр.Победы со всеми остановками.",
+        "times": []
+      }
+    ]
+  },
+  {
+    "id": "82",
+    "number": "255 б",
+    "name": "Кириши - Будогощь",
+    "isCircular": false,
+    "departuresFromStart": [
+      {
+        "time": "06:25",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "11:00",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "12:00",
+        "dayOfWeek": ["FRI"],
+        "comment": null
+      },
+      {
+        "time": "14:00",
+        "dayOfWeek": [],
+        "comment": null
+      }
+    ],
+    "departuresFromEnd": [
+      {
+        "time": "09:25",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "10:15",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "12:00",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "17:00",
+        "dayOfWeek": ["FRI"],
+        "comment": null
+      }
+    ],
+    "comments": []
+  },
+  {
+    "id": "83",
+    "number": "256*",
+    "name": "Кириши - Чирково",
+    "isCircular": false,
+    "departuresFromStart": [
+      {
+        "time": "09:40",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "10:50",
+        "dayOfWeek": [],
+        "comment": null
+      }
+    ],
+    "departuresFromEnd": [
+      {
+        "time": "10:13",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "11:23",
+        "dayOfWeek": [],
+        "comment": null
+      }
+    ],
+    "comments": [
+      {
+        "text": "на Чирково следуют по городу: пр. Победы, ул. Строителей, ул. Нефтехимиков, пр.Ленина со всеми остановками (туда и обратно).",
+        "times": ["09:40", "10:50"]
+      }
+    ]
+  },
+  {
+    "id": "84",
+    "number": "257, 257б",
+    "name": "Кириши - Дубняги",
+    "isCircular": false,
+    "departuresFromStart": [
+      {
+        "time": "06:00",
+        "dayOfWeek": [],
+        "comment": "р.д."
+      },
+      {
+        "time": "10:35",
+        "dayOfWeek": [],
+        "comment": "вых.д. (Дуняково чт.)"
+      },
+      {
+        "time": "13:50",
+        "dayOfWeek": ["THU"],
+        "comment": null
+      }
+    ],
+    "departuresFromEnd": [
+      {
+        "time": "11:45",
+        "dayOfWeek": [],
+        "comment": "вых.д."
+      },
+      {
+        "time": "15:00",
+        "dayOfWeek": ["THU"],
+        "comment": null
+      }
+    ],
+    "comments": []
+  },
+  {
+    "id": "85",
+    "number": "257б*",
+    "name": "Кириши - Чирково -Дубняги",
+    "isCircular": false,
+    "departuresFromStart": [
+      {
+        "time": "18:25",
+        "dayOfWeek": [],
+        "comment": "Дуняково чт."
+      }
+    ],
+    "departuresFromEnd": [
+      {
+        "time": "07:00",
+        "dayOfWeek": [],
+        "comment": "р.д. (Дуняково чт.)"
+      },
+      {
+        "time": "19:20",
+        "dayOfWeek": [],
+        "comment": "Дуняково вс."
+      }
+    ],
+    "comments": [
+      {
+        "text": "на Дубняги отправляются от Привокзальной площади с заездом в Чирково (туда и обратно); 7.00 р.д. из Дубняг заезжают в Чирково; в обратном направлении следуют по пр. Победы.\nсо всеми остановками;",
+        "times": ["18:25"]
+      }
+    ]
+  },
+  {
+    "id": "86",
+    "number": "258",
+    "name": "Кириши - Мемино",
+    "isCircular": false,
+    "departuresFromStart": [
+      {
+        "time": "08:10",
+        "dayOfWeek": ["FRI"],
+        "comment": null
+      },
+      {
+        "time": "17:30",
+        "dayOfWeek": ["SUN"],
+        "comment": null
+      },
+      {
+        "time": "18:30",
+        "dayOfWeek": ["FRI"],
+        "comment": null
+      }
+    ],
+    "departuresFromEnd": [
+      {
+        "time": "09:30",
+        "dayOfWeek": ["FRI"],
+        "comment": null
+      },
+      {
+        "time": "18:40",
+        "dayOfWeek": ["SUN"],
+        "comment": null
+      },
+      {
+        "time": "19:50",
+        "dayOfWeek": ["FRI"],
+        "comment": null
+      }
+    ],
+    "comments": []
+  },
+  {
+    "id": "87",
+    "number": "259",
+    "name": "Кириши - Гороховец",
+    "isCircular": false,
+    "departuresFromStart": [
+      {
+        "time": "08:10",
+        "dayOfWeek": ["TUE", "THU"],
+        "comment": null
+      },
+      {
+        "time": "17:30",
+        "dayOfWeek": ["TUE", "THU"],
+        "comment": null
+      }
+    ],
+    "departuresFromEnd": [
+      {
+        "time": "09:40",
+        "dayOfWeek": ["TUE", "THU"],
+        "comment": null
+      },
+      {
+        "time": "19:00",
+        "dayOfWeek": ["TUE", "THU"],
+        "comment": null
+      }
+    ],
+    "comments": []
+  },
+  {
+    "id": "88",
+    "number": "259а",
+    "name": "Кириши - Кладбище \"Мерятино\" - Гороховец",
+    "isCircular": false,
+    "departuresFromStart": [
+      {
+        "time": "12:50",
+        "dayOfWeek": ["SUN"],
+        "comment": null
+      }
+    ],
+    "departuresFromEnd": [
+      {
+        "time": "14:18",
+        "dayOfWeek": ["SUN"],
+        "comment": null
+      }
+    ],
+    "comments": [
+      {
+        "text": "отправляются от Привокзальной площади с заездом на городское кладбище «Мерятино» (туда и обратно); в обратном направлении следуют по пр. Победы со всеми остановками.",
+        "times": ["12:50"]
+      }
+    ]
+  },
+  {
+    "id": "89",
+    "number": "260",
+    "name": "Кириши - Садоводство-3",
+    "isCircular": false,
+    "departuresFromStart": [
+      {
+        "time": "08:20",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "09:30",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "10:40",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "13:00",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "14:10",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "16:40",
+        "dayOfWeek": [],
+        "comment": null
+      }
+    ],
+    "departuresFromEnd": [
+      {
+        "time": "08:50",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "10:00",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "11:10",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "13:30",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "14:40",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "17:10",
+        "dayOfWeek": [],
+        "comment": null
+      }
+    ],
+    "comments": []
+  },
+  {
+    "id": "90",
+    "number": "240",
+    "name": "Будогощь - Круговой",
+    "isCircular": true,
+    "departuresFromStart": [
+      {
+        "time": "08:30",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "18:10",
+        "dayOfWeek": [],
+        "comment": null
+      }
+    ],
+    "departuresFromEnd": [],
+    "comments": []
+  },
+  {
+    "id": "91",
+    "number": "244",
+    "name": "Будогощь - Смолино",
+    "isCircular": false,
+    "departuresFromStart": [
+      {
+        "time": "08:20",
+        "dayOfWeek": ["TUE", "THU"],
+        "comment": null
+      },
+      {
+        "time": "16:38",
+        "dayOfWeek": ["TUE", "THU"],
+        "comment": null
+      }
+    ],
+    "departuresFromEnd": [
+      {
+        "time": "09:13",
+        "dayOfWeek": ["TUE", "THU"],
+        "comment": "*"
+      },
+      {
+        "time": "17:25",
+        "dayOfWeek": ["TUE", "THU"],
+        "comment": null
+      }
+    ],
+    "comments": []
+  },
+  {
+    "id": "92",
+    "number": "245",
+    "name": "Будогощь - Клинково",
+    "isCircular": false,
+    "departuresFromStart": [
+      {
+        "time": "07:20",
+        "dayOfWeek": [],
+        "comment": null
+      },
+      {
+        "time": "16:50",
+        "dayOfWeek": ["MON", "WED", "FRI", "SAT", "SUN"],
+        "comment": null
+      }
+    ],
+    "departuresFromEnd": [
+      {
+        "time": "07:50",
+        "dayOfWeek": [],
+        "comment": "*"
+      },
+      {
+        "time": "17:20",
+        "dayOfWeek": ["MON", "WED", "FRI", "SAT", "SUN"],
+        "comment": null
+      }
+    ],
+    "comments": []
+  },
+  {
+    "id": "93",
+    "number": "246",
+    "name": "Будогощь - Половинник",
+    "isCircular": false,
+    "departuresFromStart": [
+      {
+        "time": "06:50",
+        "dayOfWeek": ["MON", "THU", "SAT"],
+        "comment": null
+      },
+      {
+        "time": "15:00",
+        "dayOfWeek": ["MON", "THU", "FRI", "SAT"],
+        "comment": null
+      }
+    ],
+    "departuresFromEnd": [
+      {
+        "time": "07:38",
+        "dayOfWeek": ["MON", "THU", "SAT"],
+        "comment": "*"
+      },
+      {
+        "time": "15:50",
+        "dayOfWeek": ["MON", "THU", "FRI", "SAT"],
+        "comment": null
+      }
+    ],
+    "comments": []
+  },
+  {
+    "id": "94",
+    "number": "247",
+    "name": "Будогощь - Луг",
+    "isCircular": false,
+    "departuresFromStart": [
+      {
+        "time": "06:55",
+        "dayOfWeek": ["TUE", "WED", "FRI", "SUN"],
+        "comment": "заезд в Солоницы в ср."
+      },
+      {
+        "time": "15:00",
+        "dayOfWeek": ["TUE", "WED", "FRI", "SUN"],
+        "comment": "Могилево"
+      }
+    ],
+    "departuresFromEnd": [
+      {
+        "time": "07:37",
+        "dayOfWeek": ["TUE", "WED", "FRI", "SUN"],
+        "comment": "* Могилево"
+      },
+      {
+        "time": "15:35",
+        "dayOfWeek": ["TUE", "WED", "FRI", "SUN"],
+        "comment": null
+      }
+    ],
+    "comments": [
+      {
+        "text": "в п. Будогощь следуют с заездом к больнице.",
+        "times": []
+      }
+    ]
+  }
+]

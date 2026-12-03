@@ -1,6 +1,12 @@
 ---
+import RouteTable from "@/components/sections/schedule/RouteTable.astro";
 import ScheduleSwitcher from "@/components/sections/schedule/ScheduleSwitcher.astro";
 import SchedulePeriod from "@/components/ui/SchedulePeriod.astro";
+import {
+  getRoutes,
+  scheduleTypeSchema,
+  type ScheduleType,
+} from "@/data/routes/routes";
 import { scheduleMeta } from "@/data/routes/schedule-meta";
 import PageLayout from "@/layouts/PageLayout.astro";
 import { getSection } from "@/utils/navigation";
@@ -12,13 +18,26 @@ export const getStaticPaths = (() => {
 }) satisfies GetStaticPaths;
 
 const { type } = Astro.params;
+
 const section = getSection("/schedule");
 const tab = section.tabs.find((t) => t.slug === type);
 if (!tab) {
   throw new Error(`Вкладка "${type}" не найдена.`);
 }
 
+const parsedType = scheduleTypeSchema.safeParse(type);
+if (!parsedType.success) {
+  throw new Error(`Неизвестный тип расписания: "${type}"`);
+}
+
+const scheduleType: ScheduleType = parsedType.data;
+
 const { current, upcoming } = scheduleMeta;
+
+const currentRoutes = getRoutes(current.dataset, scheduleType);
+const upcomingRoutes = upcoming
+  ? getRoutes(upcoming.dataset, scheduleType)
+  : null;
 ---
 
 <PageLayout
@@ -29,7 +48,10 @@ const { current, upcoming } = scheduleMeta;
   <ScheduleSwitcher upcomingFrom={upcoming?.validFrom ?? null}>
     <div slot="current" data-schedule-variant="current">
       <SchedulePeriod validFrom={current.validFrom} validTo={current.validTo} />
-      <p>current</p>
+      <RouteTable
+        routes={currentRoutes}
+        caption={`Расписание ${tab.label} на период с ${current.validFrom} по ${current.validTo}`}
+      />
     </div>
     {
       upcoming !== null && (
@@ -38,7 +60,10 @@ const { current, upcoming } = scheduleMeta;
             validFrom={upcoming.validFrom}
             validTo={upcoming.validTo}
           />
-          <p>upcoming</p>
+          <RouteTable
+            routes={upcomingRoutes}
+            caption={`Расписание ${tab.label} на период с ${upcoming.validFrom} по ${upcoming.validTo}`}
+          />
         </div>
       )
     }
