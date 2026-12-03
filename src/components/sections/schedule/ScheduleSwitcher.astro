@@ -1,6 +1,5 @@
 ---
 import { formatDate } from "@/scripts/formatDate";
-import { Check } from "lucide-astro";
 
 interface Props {
   upcomingFrom: string | null;
@@ -9,62 +8,45 @@ interface Props {
 const { upcomingFrom } = Astro.props as Props;
 const upcomingLabel = upcomingFrom ? formatDate(new Date(upcomingFrom)) : null;
 
-const styleBtn = {
-  layout:
-    "group relative flex flex-1 items-center justify-between gap-3 rounded-md border border-transparent px-4 py-2 text-left focus-ring whitespace-nowrap",
-  colors: "text-foreground hover:bg-accent",
-  active: "aria-pressed:border-primary aria-pressed:bg-accent",
-};
+const styleBtn =
+  "focus-ring rounded-md px-4 py-1.5 text-sm font-medium whitespace-nowrap " +
+  "text-banner-foreground-muted hover:text-foreground transition-colors " +
+  "aria-pressed:bg-card aria-pressed:text-foreground aria-pressed:font-semibold " +
+  "aria-pressed:shadow-sm";
 ---
 
-<div data-schedule-root data-upcoming-from={upcomingFrom}>
+<div data-schedule-root data-upcoming-from={upcomingFrom} class="mt-7">
   {
-    upcomingLabel && (
-      <div
-        data-schedule-tabs
-        hidden
-        class="border-border bg-card flex flex-col gap-1 rounded-lg border p-1 sm:inline-flex sm:flex-row"
-        aria-label="Период действия расписания"
-        role="group"
-      >
-        <button
-          type="button"
-          data-schedule-tab="current"
-          aria-pressed="true"
-          class={
-            styleBtn.layout + " " + styleBtn.colors + " " + styleBtn.active
-          }
+    upcomingLabel && upcomingLabel && (
+      <div data-schedule-tabs hidden class="flex flex-wrap items-center gap-3">
+        <span
+          id="schedule-version-label"
+          class="text-banner-foreground-muted text-sm"
         >
-          <span class="flex flex-col">
-            <span class="text-sm font-semibold">Текущее расписание</span>
-            <span class="text-banner-foreground-muted text-xs">
-              Действует сейчас
-            </span>
-          </span>
-          <Check
-            aria-hidden="true"
-            class="text-primary invisible size-4 group-aria-pressed:visible"
-          />
-        </button>
-        <button
-          type="button"
-          data-schedule-tab="upcoming"
-          aria-pressed="false"
-          class={
-            styleBtn.layout + " " + styleBtn.colors + " " + styleBtn.active
-          }
+          Версия расписания
+        </span>
+        <div
+          role="group"
+          aria-labelledby="schedule-version-label"
+          class="border-border bg-accent/40 inline-flex gap-1 rounded-lg border p-1"
         >
-          <span class="flex flex-col">
-            <span class="text-sm font-semibold">Новое расписание</span>
-            <span class="text-banner-foreground-muted text-xs">
-              Действует с {upcomingLabel}
-            </span>
-          </span>
-          <Check
-            aria-hidden="true"
-            class="text-primary invisible size-4 group-aria-pressed:visible"
-          />
-        </button>
+          <button
+            type="button"
+            data-schedule-tab="current"
+            aria-pressed="true"
+            class={styleBtn}
+          >
+            Текущее
+          </button>
+          <button
+            type="button"
+            data-schedule-tab="upcoming"
+            aria-pressed="false"
+            class={styleBtn}
+          >
+            С {upcomingLabel}
+          </button>
+        </div>
       </div>
     )
   }

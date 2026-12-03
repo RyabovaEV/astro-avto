@@ -1,4 +1,5 @@
 ---
+import RouteNotes from "@/components/sections/schedule/RouteNotes.astro";
 import RouteTable from "@/components/sections/schedule/RouteTable.astro";
 import ScheduleSwitcher from "@/components/sections/schedule/ScheduleSwitcher.astro";
 import SchedulePeriod from "@/components/ui/SchedulePeriod.astro";
@@ -52,9 +53,10 @@ const upcomingRoutes = upcoming
         routes={currentRoutes}
         caption={`Расписание ${tab.label} на период с ${current.validFrom} по ${current.validTo}`}
       />
+      <RouteNotes routes={currentRoutes} idPrefix="current" />
     </div>
     {
-      upcoming !== null && (
+      upcomingRoutes !== null && upcoming && (
         <div slot="upcoming" data-schedule-variant="upcoming">
           <SchedulePeriod
             validFrom={upcoming.validFrom}
@@ -64,6 +66,7 @@ const upcomingRoutes = upcoming
             routes={upcomingRoutes}
             caption={`Расписание ${tab.label} на период с ${upcoming.validFrom} по ${upcoming.validTo}`}
           />
+          <RouteNotes routes={upcomingRoutes} idPrefix="upcoming" />
         </div>
       )
     }
