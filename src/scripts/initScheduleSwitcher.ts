@@ -9,18 +9,15 @@ export function initScheduleSwitcher() {
   }
 
   const validFrom = root.dataset.upcomingFrom || null;
-  const current = root.querySelector<HTMLElement>(
-    '[data-schedule-variant="current"]',
-  );
-  const upcoming = root.querySelector<HTMLElement>(
-    '[data-schedule-variant="upcoming"]',
-  );
   const tabs = root.querySelector<HTMLElement>("[data-schedule-tabs]");
   const buttons = root.querySelectorAll<HTMLButtonElement>(
     "[data-schedule-tab]",
   );
+  const variants = root.querySelectorAll<HTMLElement>(
+    "[data-schedule-variant]",
+  );
 
-  if (!current || !upcoming) {
+  if (!variants.length) {
     return;
   }
 
@@ -33,8 +30,9 @@ export function initScheduleSwitcher() {
   }
 
   const showVariant = (next: ScheduleVariant) => {
-    current.hidden = next !== "current";
-    upcoming.hidden = next !== "upcoming";
+    variants.forEach((variant) => {
+      variant.hidden = variant.dataset.scheduleVariant !== next;
+    });
 
     buttons.forEach((button) => {
       button.setAttribute(
