@@ -47,28 +47,48 @@ const upcomingRoutes = upcoming
   sectionBase="/schedule"
 >
   <ScheduleSwitcher upcomingFrom={upcoming?.validFrom ?? null}>
-    <div slot="current" data-schedule-variant="current">
+    <div slot="current-period" data-schedule-variant="current">
       <SchedulePeriod validFrom={current.validFrom} validTo={current.validTo} />
-      <RouteTable
-        routes={currentRoutes}
-        caption={`Расписание ${tab.label} на период с ${current.validFrom} по ${current.validTo}`}
-      />
-      <RouteNotes routes={currentRoutes} idPrefix="current" />
     </div>
     {
-      upcomingRoutes !== null && upcoming && (
-        <div slot="upcoming" data-schedule-variant="upcoming">
+      upcoming && (
+        <div slot="upcoming-period" data-schedule-variant="upcoming">
           <SchedulePeriod
             validFrom={upcoming.validFrom}
             validTo={upcoming.validTo}
           />
+        </div>
+      )
+    }
+    <div slot="current" data-schedule-variant="current">
+      <RouteTable
+        routes={currentRoutes}
+        caption={`Расписание ${tab.label} на период с ${current.validFrom} по ${current.validTo}`}
+      />
+    </div>
+    {
+      upcomingRoutes && upcoming && (
+        <div slot="upcoming" data-schedule-variant="upcoming">
           <RouteTable
             routes={upcomingRoutes}
             caption={`Расписание ${tab.label} на период с ${upcoming.validFrom} по ${upcoming.validTo}`}
           />
+        </div>
+      )
+    }
+    <div slot="current-notes" data-schedule-variant="current">
+      <RouteNotes routes={currentRoutes} idPrefix="current" />
+    </div>
+    {
+      upcomingRoutes && upcoming && (
+        <div slot="upcoming-notes" data-schedule-variant="upcoming">
           <RouteNotes routes={upcomingRoutes} idPrefix="upcoming" />
         </div>
       )
     }
   </ScheduleSwitcher>
+  <p class="text-muted-foreground mt-6 text-sm italic">
+    * В процессе перевозок возможны изменения и дополнения в расписании, о чем
+    будет дополнительно информировано.
+  </p>
 </PageLayout>
