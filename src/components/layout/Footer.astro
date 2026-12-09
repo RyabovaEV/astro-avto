@@ -1,5 +1,4 @@
 ---
-import { getCollection } from "astro:content";
 import { organization } from "@/data/organization/organization";
 import { MapPin, Clock, Mail, Phone } from "lucide-astro";
 import { navSections } from "@/config/navigation";
@@ -7,20 +6,15 @@ import { cleanPhoneNumber } from "@/scripts/cleanPhoneNumber";
 import Logo from "./Logo.astro";
 import GradientHighlight from "../backgrounds/GradientHighlight.astro";
 import NavLinks from "./NavLinks.astro";
-const [mainPhone] = await getCollection(
-  "phones",
-  ({ data }) => data.signature === "MAIN",
-);
+import { getPhonesBySignatures } from "@/scripts/getPhonesBySignatures";
 
-if (!mainPhone) {
-  throw new Error("Не смог найти сигнатуру с названием - MAIN");
-}
+const [mainPhone] = await getPhonesBySignatures(["MAIN"]);
 
 const address = organization.address;
 const workingHours = organization.workingHours;
 const email = organization.email;
-const phoneLabel = mainPhone.data.label;
-const phoneNumber = mainPhone.data.phone;
+const phoneLabel = mainPhone.label;
+const phoneNumber = mainPhone.phone;
 const cleanNumber = cleanPhoneNumber(phoneNumber);
 ---
 

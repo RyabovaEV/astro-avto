@@ -1,26 +1,12 @@
 ---
-import { getCollection } from "astro:content";
 import Logo from "./Logo.astro";
 import MobileMenu from "./MobileMenu.astro";
 import NavLinks from "./NavLinks.astro";
 import PhoneList from "./PhoneList.astro";
 import { navSections } from "@/config/navigation";
+import { getPhonesBySignatures } from "@/scripts/getPhonesBySignatures";
 
-const REQUIRED_SIGNATURES = ["MAIN", "DISP"] as const;
-
-const phones = await getCollection("phones", ({ data }) =>
-  (REQUIRED_SIGNATURES as readonly string[]).includes(data.signature),
-);
-
-const missing = REQUIRED_SIGNATURES.filter(
-  (sig) => !phones.some((p) => p.data.signature === sig),
-);
-
-if (missing.length) {
-  throw new Error(
-    `В коллекции phones не найдены signature: ${missing.join(", ")}`,
-  );
-}
+const phones = await getPhonesBySignatures(["MAIN", "DISP"]);
 ---
 
 <header class="border-border relative border-b shadow-sm">
@@ -30,8 +16,8 @@ if (missing.length) {
       <NavLinks sections={navSections} variant="desktop" />
     </nav>
     <div class="hidden xl:block">
-      <PhoneList phones={phones.map((p) => p.data)} variant="desktop" />
+      <PhoneList phones={phones} variant="desktop" />
     </div>
-    <MobileMenu sections={navSections} phones={phones.map((p) => p.data)} />
+    <MobileMenu sections={navSections} phones={phones} />
   </div>
 </header>
