@@ -5,6 +5,7 @@ import Card from "@/components/ui/Card.astro";
 import { getCollection } from "astro:content";
 import MarkdownText from "@/components/ui/MarkdownText.astro";
 import { formatDate, toISODate } from "@/scripts/formatDate";
+import Prose from "@/components/ui/Prose.astro";
 
 const news = await getCollection("news");
 //const news = [];
@@ -49,9 +50,9 @@ const latestNews = sortedNews.slice(0, 3);
                 </span>
               )}
             </div>
-            <div class="text-foreground [&_a]:text-primary [&_a:hover]:text-btn-primary-hover text-sm [&_a]:underline [&_a]:underline-offset-2 [&_li+li]:mt-1 [&_ol]:list-decimal [&_ol]:pl-5 [&_p+ol]:mt-2 [&_p+p]:mt-2 [&_p+ul]:mt-2 [&_ul]:list-disc [&_ul]:pl-5">
+            <Prose>
               <MarkdownText content={newsItem.data.news} />
-            </div>
+            </Prose>
           </li>
         ))}
       </Card>
