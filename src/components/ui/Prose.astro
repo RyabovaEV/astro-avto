@@ -1,0 +1,16 @@
+---
+import { cn } from "@/utils/cn";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className = "" } = Astro.props as Props;
+
+const baseStyle =
+  "text-foreground [&_a]:text-primary [&_a:hover]:text-btn-primary-hover text-sm [&_a]:underline [&_a]:underline-offset-2 [&_li+li]:mt-1 [&_ol]:list-decimal [&_ol]:pl-5 [&_p+ol]:mt-2 [&_p+p]:mt-2 [&_p+ul]:mt-2 [&_ul]:list-disc [&_ul]:pl-5";
+---
+
+<div class={cn(baseStyle, className)}>
+  <slot />
+</div>

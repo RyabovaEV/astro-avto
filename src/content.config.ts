@@ -1,4 +1,4 @@
-import { file } from "astro/loaders";
+import { file, glob } from "astro/loaders";
 import { defineCollection } from "astro:content";
 import { z } from "astro/zod";
 import { routeSchema } from "./schemas/route.schema";
@@ -49,6 +49,10 @@ const routesCityUpcoming = defineCollection({
   schema: routeSchema,
 });
 
+const drivingSchool = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/driving-school" }),
+});
+
 export const collections = {
   news,
   phones,
@@ -57,4 +61,5 @@ export const collections = {
   routesSuburbanUpcoming,
   routesCityCurrent,
   routesCityUpcoming,
+  drivingSchool,
 };
