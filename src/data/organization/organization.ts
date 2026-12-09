@@ -6,6 +6,7 @@ const organizationSchema = z.object({
   email: z.string().email(),
   address: z.string(),
   workingHours: z.string(),
+  lunchBreak: z.string(),
   directorName: z.string(),
   deputyName: z.string(),
 });
