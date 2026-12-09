@@ -1,5 +1,17 @@
 ---
+import Card from "@/components/ui/Card.astro";
+import Prose from "@/components/ui/Prose.astro";
 import PageLayout from "@/layouts/PageLayout.astro";
+import { render } from "astro:content";
+import { getEntry } from "astro:content";
+
+const entry = await getEntry("drivingSchool", "info");
+
+if (!entry) {
+  throw new Error("Общая информация по автошколе не найдена");
+}
+
+const { Content } = await render(entry);
 ---
 
 <PageLayout
@@ -7,8 +19,9 @@ import PageLayout from "@/layouts/PageLayout.astro";
   description="Информация об автошколе и ее деятельности."
   sectionBase="/driving-school"
 >
-  <p>
-    Вы можете получить доступ к нашей информации об автошколе и ее деятельности
-    по следующим ссылкам:
-  </p>
+  <Card>
+    <Prose>
+      <Content />
+    </Prose>
+  </Card>
 </PageLayout>

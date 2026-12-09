@@ -7,10 +7,22 @@ interface Props {
 
 const { class: className = "" } = Astro.props as Props;
 
-const baseStyle =
-  "text-foreground [&_a]:text-primary [&_a:hover]:text-btn-primary-hover text-sm [&_a]:underline [&_a]:underline-offset-2 [&_li+li]:mt-1 [&_ol]:list-decimal [&_ol]:pl-5 [&_p+ol]:mt-2 [&_p+p]:mt-2 [&_p+ul]:mt-2 [&_ul]:list-disc [&_ul]:pl-5";
+const baseStyle = [
+  "text-foreground text-sm",
+  "[&_a]:text-primary [&_a:hover]:text-btn-primary-hover [&_a]:underline [&_a]:underline-offset-2",
+  "[&_li+li]:mt-1",
+  "[&_ol]:list-decimal [&_ol]:pl-5",
+  "[&_ul]:list-disc [&_ul]:pl-5",
+  "[&_p+ol]:mt-2 [&_p+p]:mt-2 [&_p+ul]:mt-2",
+  "[&_h2]:mt-8 [&_h2]:mb-3 [&_h2]:border-b [&_h2]:pb-2 [&_h2]:text-lg [&_h2]:font-semibold",
+  "[&>h2:first-child]:mt-0",
+  "[&_ul_ul]:mt-1 [&_ul_ul]:list-[circle]",
+  "[&_li]:marker:text-primary",
+  "[&_strong]:font-semibold",
+  "[&_ul_ul]:mt-1 [&_ul_ul]:list-[circle] [&_ul_ul]:text-xs [&_ul_ul]:text-banner-foreground-muted",
+];
 ---
 
-<div class={cn(baseStyle, className)}>
+<div class={cn(...baseStyle, className)}>
   <slot />
 </div>
