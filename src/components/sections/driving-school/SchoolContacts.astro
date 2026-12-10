@@ -1,0 +1,57 @@
+---
+import Card from "@/components/ui/Card.astro";
+import { cleanPhoneNumber } from "@/scripts/cleanPhoneNumber";
+import type { Phone } from "@/scripts/getPhonesBySignatures";
+import { Clock, Phone as PhoneIcon, Utensils } from "lucide-astro";
+
+interface Props {
+  phones: Phone[];
+  workingHours: string;
+  lunchBreak: string;
+}
+
+const { phones, workingHours, lunchBreak } = Astro.props as Props;
+---
+
+<Card variant="muted" class="p-5">
+  <h2 class="text-foreground mb-4 text-lg font-semibold">Контакты автошколы</h2>
+  <div class="grid gap-6 sm:grid-cols-2">
+    <ul class="flex flex-col gap-3">
+      {
+        phones.map((p) => (
+          <li class="flex items-center gap-2">
+            <PhoneIcon class="text-primary size-4" aria-hidden="true" />
+            <a
+              href={`tel:${cleanPhoneNumber(p.phone)}`}
+              class="text-link-menu hover:text-primary focus-ring text-sm font-medium"
+            >
+              <span class="sr-only">{p.label}:</span> {p.phone}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <dl class="flex flex-col gap-3 text-sm">
+      <div class="flex items-start gap-2">
+        <Clock class="text-primary mt-0.5 size-4 shrink-0" aria-hidden="true" />
+        <div>
+          <dt class="text-banner-foreground-muted">Режим работы</dt>
+          <dd class="text-foreground font-medium text-pretty">
+            {workingHours}
+          </dd>
+        </div>
+      </div>
+
+      <div class="flex items-start gap-2">
+        <Utensils
+          class="text-primary mt-0.5 size-4 shrink-0"
+          aria-hidden="true"
+        />
+        <div>
+          <dt class="text-banner-foreground-muted">Обед</dt>
+          <dd class="text-foreground font-medium">{lunchBreak}</dd>
+        </div>
+      </div>
+    </dl>
+  </div>
+</Card>

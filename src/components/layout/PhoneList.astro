@@ -1,14 +1,14 @@
 ---
 import { cleanPhoneNumber } from "@/scripts/cleanPhoneNumber";
 import { cn } from "@/utils/cn";
-import type { CollectionEntry } from "astro:content";
+import type { Phone } from "@/scripts/getPhonesBySignatures";
 
-interface Phone {
-  phones: CollectionEntry<"phones">["data"][];
+interface Props {
+  phones: Phone[];
   variant: "desktop" | "mobile";
 }
 
-const { phones, variant } = Astro.props as Phone;
+const { phones, variant } = Astro.props as Props;
 ---
 
 <ul class={cn("flex gap-4", variant === "mobile" && "gap-6")}>

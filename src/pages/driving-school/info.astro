@@ -1,15 +1,23 @@
 ---
+import PricingCard from "@/components/sections/driving-school/PricingCard.astro";
+import SchoolContacts from "@/components/sections/driving-school/SchoolContacts.astro";
 import Card from "@/components/ui/Card.astro";
 import Prose from "@/components/ui/Prose.astro";
+import { getCategory, getPricingNote } from "@/data/driving-school/pricing";
+import { organization } from "@/data/organization/organization";
 import PageLayout from "@/layouts/PageLayout.astro";
-import { render } from "astro:content";
-import { getEntry } from "astro:content";
+import { getPhonesBySignatures } from "@/scripts/getPhonesBySignatures";
+import { render, getEntry } from "astro:content";
+
+const nameCategories = ["B", "D"] as const;
 
 const entry = await getEntry("drivingSchool", "info");
-
 if (!entry) {
   throw new Error("Общая информация по автошколе не найдена");
 }
+const categories = nameCategories.map((name) => getCategory(name));
+const notePricing = getPricingNote("category");
+const autoPhones = await getPhonesBySignatures(["AVTO", "AVTO2"]);
 
 const { Content } = await render(entry);
 ---
@@ -19,9 +27,22 @@ const { Content } = await render(entry);
   description="Информация об автошколе и ее деятельности."
   sectionBase="/driving-school"
 >
-  <Card>
-    <Prose>
-      <Content />
-    </Prose>
-  </Card>
+  <div class="flex flex-col gap-6">
+    <div>
+      <div class="grid gap-4 md:grid-cols-2">
+        {categories.map((cat) => <PricingCard category={cat} />)}
+      </div>
+      <p class="text-muted-foreground mt-3 text-sm">*{notePricing}</p>
+    </div>
+    <SchoolContacts
+      phones={autoPhones}
+      workingHours={organization.workingHours}
+      lunchBreak={organization.lunchBreak}
+    />
+    <Card>
+      <Prose>
+        <Content />
+      </Prose>
+    </Card>
+  </div>
 </PageLayout>

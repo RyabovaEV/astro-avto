@@ -1,0 +1,27 @@
+---
+import Card from "@/components/ui/Card.astro";
+import IconTile from "@/components/ui/IconTile.astro";
+import type { Category } from "@/data/driving-school/pricing";
+import { formatPrice } from "@/scripts/formatPrice";
+
+interface Props {
+  category: Category;
+}
+
+const { category } = Astro.props;
+---
+
+<Card tag="article" class="flex flex-col gap-3">
+  <header class="flex items-center gap-3">
+    <IconTile icon="Award" class="p-3" />
+    <h2 class="text-foreground grow text-lg font-semibold">{category.title}</h2>
+    <p class="text-primary text-xl font-bold whitespace-nowrap">
+      {formatPrice(category.price)}
+    </p>
+  </header>
+  <p class="text-banner-foreground-muted text-sm">{category.subtitle}</p>
+  <p class="border-border border-t pt-3 text-sm">
+    Срок обучения:
+    <strong class="text-foreground font-semibold"> {category.duration}</strong>
+  </p>
+</Card>
