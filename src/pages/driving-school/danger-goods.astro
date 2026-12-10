@@ -1,14 +1,25 @@
 ---
+import PricingCard from "@/components/sections/driving-school/PricingCard.astro";
 import Card from "@/components/ui/Card.astro";
 import Prose from "@/components/ui/Prose.astro";
+import {
+  getDangerousGoodsCourse,
+  getPricingNote,
+} from "@/data/driving-school/pricing";
 import PageLayout from "@/layouts/PageLayout.astro";
 import { getEntry, render } from "astro:content";
 
-const entry = await getEntry("drivingSchool", "danger-goods");
+const nameGoodsCourse = ["initial", "repeat"] as const;
 
+const entry = await getEntry("drivingSchool", "danger-goods");
 if (!entry) {
   throw new Error("Общая информация о перевозке опасных грузов не найдена");
 }
+
+const dangerousGoodsCourse = nameGoodsCourse.map((name) =>
+  getDangerousGoodsCourse(name),
+);
+const notePricing = getPricingNote("dangerousGoods");
 
 const { Content } = await render(entry);
 ---
@@ -18,9 +29,31 @@ const { Content } = await render(entry);
   description="Информация о перевозке опасных грузов."
   sectionBase="/driving-school"
 >
-  <Card>
-    <Prose>
-      <Content />
-    </Prose>
-  </Card>
+  <div class="flex flex-col gap-6">
+    <div>
+      <div class="grid gap-4 md:grid-cols-2">
+        {
+          dangerousGoodsCourse.map((danGood) => (
+            <PricingCard
+              title={danGood.title}
+              price={danGood.price}
+              subtitle={danGood.details}
+              duration={danGood.duration}
+              icon="TriangleAlert"
+            />
+          ))
+        }
+      </div>
+      <p
+        class="text-banner-foreground-muted bg-accent mt-3 rounded-lg px-4 py-3 text-sm"
+      >
+        {notePricing}
+      </p>
+    </div>
+    <Card>
+      <Prose>
+        <Content />
+      </Prose>
+    </Card>
+  </div>
 </PageLayout>

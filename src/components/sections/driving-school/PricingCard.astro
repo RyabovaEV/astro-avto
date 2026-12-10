@@ -1,27 +1,33 @@
 ---
 import Card from "@/components/ui/Card.astro";
-import IconTile from "@/components/ui/IconTile.astro";
-import type { Category } from "@/data/driving-school/pricing";
+import * as Icons from "lucide-astro";
 import { formatPrice } from "@/scripts/formatPrice";
+import IconTile from "@/components/ui/IconTile.astro";
 
 interface Props {
-  category: Category;
+  title: string;
+  price: number;
+  subtitle: string;
+  duration: string;
+  icon?: keyof typeof Icons;
 }
 
-const { category } = Astro.props;
+const { title, price, subtitle, duration, icon = "Award" } = Astro.props;
 ---
 
-<Card tag="article" class="flex flex-col gap-3">
+<Card tag="article" class="flex flex-col gap-4 p-5 sm:p-6">
   <header class="flex items-center gap-3">
-    <IconTile icon="Award" class="p-3" />
-    <h2 class="text-foreground grow text-lg font-semibold">{category.title}</h2>
+    <IconTile icon={icon} class="p-3" aria-hidden="true" />
+    <h2 class="text-foreground grow text-base font-semibold">{title}</h2>
     <p class="text-primary text-xl font-bold whitespace-nowrap">
-      {formatPrice(category.price)}
+      {formatPrice(price)}
     </p>
   </header>
-  <p class="text-banner-foreground-muted text-sm">{category.subtitle}</p>
+  <p class="text-banner-foreground-muted max-w-prose text-sm leading-relaxed">
+    {subtitle}
+  </p>
   <p class="border-border border-t pt-3 text-sm">
     Срок обучения:
-    <strong class="text-foreground font-semibold"> {category.duration}</strong>
+    <strong class="text-foreground font-semibold"> {duration}</strong>
   </p>
 </Card>

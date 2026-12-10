@@ -30,9 +30,22 @@ const { Content } = await render(entry);
   <div class="flex flex-col gap-6">
     <div>
       <div class="grid gap-4 md:grid-cols-2">
-        {categories.map((cat) => <PricingCard category={cat} />)}
+        {
+          categories.map((cat) => (
+            <PricingCard
+              title={cat.title}
+              price={cat.price}
+              subtitle={cat.subtitle}
+              duration={cat.duration}
+            />
+          ))
+        }
       </div>
-      <p class="text-muted-foreground mt-3 text-sm">*{notePricing}</p>
+      <p
+        class="text-banner-foreground-muted bg-accent mt-3 rounded-lg px-4 py-3 text-sm"
+      >
+        {notePricing}
+      </p>
     </div>
     <SchoolContacts
       phones={autoPhones}
