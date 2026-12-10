@@ -1,12 +1,12 @@
 ---
 import type { NavSection } from "@/config/navigation";
-import type { CollectionEntry } from "astro:content";
 import NavLinks from "./NavLinks.astro";
 import PhoneList from "./PhoneList.astro";
+import type { Phone } from "@/scripts/getPhonesBySignatures";
 
 interface Props {
   sections: NavSection[];
-  phones: CollectionEntry<"phones">["data"][];
+  phones: Phone[];
 }
 
 const { sections, phones } = Astro.props as Props;

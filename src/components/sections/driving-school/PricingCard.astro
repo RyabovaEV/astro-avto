@@ -1,0 +1,33 @@
+---
+import Card from "@/components/ui/Card.astro";
+import * as Icons from "lucide-astro";
+import { formatPrice } from "@/scripts/formatPrice";
+import IconTile from "@/components/ui/IconTile.astro";
+
+interface Props {
+  title: string;
+  price: number;
+  subtitle: string;
+  duration: string;
+  icon?: keyof typeof Icons;
+}
+
+const { title, price, subtitle, duration, icon = "Award" } = Astro.props;
+---
+
+<Card tag="article" class="flex flex-col gap-4 p-5 sm:p-6">
+  <header class="flex items-center gap-3">
+    <IconTile icon={icon} class="p-3" aria-hidden="true" />
+    <h2 class="text-foreground grow text-base font-semibold">{title}</h2>
+    <p class="text-primary text-xl font-bold whitespace-nowrap">
+      {formatPrice(price)}
+    </p>
+  </header>
+  <p class="text-banner-foreground-muted max-w-prose text-sm leading-relaxed">
+    {subtitle}
+  </p>
+  <p class="border-border border-t pt-3 text-sm">
+    Срок обучения:
+    <strong class="text-foreground font-semibold"> {duration}</strong>
+  </p>
+</Card>
