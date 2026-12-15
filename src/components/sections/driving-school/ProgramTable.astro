@@ -1,0 +1,147 @@
+---
+import type { Hours, Program } from "@/schemas/program.schema";
+import HoursValue from "./HoursValue.astro";
+import { cn } from "@/utils/cn";
+
+interface Props {
+  program: Program;
+}
+
+const { program } = Astro.props as Props;
+
+const hourColumns = [
+  { key: "total", label: "Всего" },
+  { key: "theory", label: "Теория" },
+  { key: "practice", label: "Практика" },
+] as const;
+
+const noteId = `${program.id}-table-note`;
+
+const hasPairs = [
+  ...program.sections.flatMap((s) =>
+    s.subjects.flatMap((subj) => hourColumns.map((c) => subj[c.key])),
+  ),
+  ...hourColumns.map((c) => program.summary[c.key]),
+].some((v: Hours) => typeof v === "string" && v.includes("/"));
+
+const cellBase =
+  "px-4 py-3 align-top max-md:flex max-md:items-baseline max-md:justify-between max-md:gap-4 max-md:p-0 max-md:py-1 " +
+  "max-md:before:text-banner-foreground-muted max-md:before:text-xs max-md:before:uppercase " +
+  "max-md:before:content-[attr(data-label)]";
+
+const hoursCell = cn(cellBase, "text-foreground text-right max-md:text-left");
+const examCell = cn(cellBase, "text-foreground");
+---
+
+<table
+  role="table"
+  aria-describedby={hasPairs ? noteId : undefined}
+  class="w-full border-collapse text-sm max-md:block md:table-fixed"
+>
+  <caption class="sr-only">
+    Учебный план: {program.title}
+  </caption>
+  <thead class="bg-accent text-foreground max-md:sr-only">
+    <tr role="row">
+      <th
+        role="columnheader"
+        scope="col"
+        class="px-4 py-3 text-left font-semibold"
+      >
+        Дисциплина
+      </th>
+      {
+        hourColumns.map((col) => (
+          <th
+            role="columnheader"
+            scope="col"
+            class="px-4 py-3 text-right font-semibold md:w-24"
+          >
+            {col.label}
+          </th>
+        ))
+      }
+      <th
+        role="columnheader"
+        scope="col"
+        class="px-4 py-3 text-left font-semibold md:w-36"
+      >
+        Аттестация
+      </th>
+    </tr>
+  </thead>
+  {
+    program.sections.map((section) => (
+      <tbody role="rowgroup" class="max-md:block">
+        <tr role="row" class="max-md:block">
+          <th
+            role="rowheader"
+            scope="rowgroup"
+            colspan="5"
+            class="bg-secondary text-secondary-foreground px-4 py-2 text-left text-sm font-semibold max-md:block"
+          >
+            {section.title}
+          </th>
+        </tr>
+        {section.subjects.map((subject) => (
+          <tr
+            role="row"
+            class="md:border-border max-md:border-border max-md:block max-md:border-b max-md:p-4 md:border-b"
+          >
+            <th
+              role="rowheader"
+              scope="row"
+              class="text-foreground px-4 py-3 text-left align-top font-normal max-md:block max-md:p-0 max-md:pb-2 max-md:font-semibold"
+            >
+              {subject.name}
+            </th>
+            {hourColumns.map((col) => (
+              <td role="cell" data-label={col.label} class={hoursCell}>
+                <HoursValue value={subject[col.key]} />
+              </td>
+            ))}
+            <td role="cell" data-label="Аттестация" class={examCell}>
+              {subject.exam === "КЗ" ? (
+                <abbr title="Комплексный зачёт" class="no-underline">
+                  КЗ
+                </abbr>
+              ) : (
+                <HoursValue value={subject.exam === null ? null : 1} />
+              )}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    ))
+  }
+  <tfoot
+    role="rowgroup"
+    class="bg-accent text-foreground font-semibold max-md:block"
+  >
+    <tr role="row" class="max-md:block max-md:p-4">
+      <th
+        role="rowheader"
+        scope="row"
+        class="px-4 py-3 text-left max-md:block max-md:p-0 max-md:pb-2"
+      >
+        Итого
+      </th>
+      {
+        hourColumns.map((col) => (
+          <td role="cell" data-label={col.label} class={hoursCell}>
+            <HoursValue value={program.summary[col.key]} />
+          </td>
+        ))
+      }
+      <td role="cell" class="max-md:hidden"></td>
+    </tr>
+  </tfoot>
+</table>
+{
+  hasPairs && (
+    <p id={noteId} class="text-banner-foreground-muted px-4 py-3 text-xs">
+      Если указано два значения через «/», первое относится к механической
+      трансмиссии, второе к автоматической.
+    </p>
+  )
+}

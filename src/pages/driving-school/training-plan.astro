@@ -1,11 +1,21 @@
 ---
 import PageLayout from "@/layouts/PageLayout.astro";
+import ProgramAccordion from "@/components/sections/driving-school/ProgramAccordion.astro";
+import { programs } from "@/data/driving-school/programs/programs";
 ---
+
+/data/driving-school/programms/progarms
 
 <PageLayout
   title="План обучения"
   description="Информация о плане обучения."
   sectionBase="/driving-school"
 >
-  <p>Вы можете получить доступ к нашему плану обучения по следующим ссылкам:</p>
+  <div class="flex flex-col gap-4">
+    {
+      programs.map((program, index) => (
+        <ProgramAccordion program={program} open={index === 0} />
+      ))
+    }
+  </div>
 </PageLayout>

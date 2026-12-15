@@ -53,6 +53,15 @@ const drivingSchool = defineCollection({
   loader: glob({ pattern: "*.md", base: "./src/content/driving-school" }),
 });
 
+const educationInfo = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/education-info" }),
+  schema: z.object({
+    title: z.string().min(1),
+    order: z.number().int().positive(),
+    initiallyOpen: z.boolean().default(false),
+  }),
+});
+
 export const collections = {
   news,
   phones,
@@ -62,4 +71,5 @@ export const collections = {
   routesCityCurrent,
   routesCityUpcoming,
   drivingSchool,
+  educationInfo,
 };

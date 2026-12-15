@@ -1,0 +1,20 @@
+---
+import Accordion from "@/components/ui/Accordion.astro";
+import type { Program } from "@/schemas/program.schema";
+import ProgramTable from "./ProgramTable.astro";
+
+interface Props {
+  program: Program;
+  open?: boolean;
+}
+
+const { program, open = false } = Astro.props as Props;
+---
+
+<Accordion title={program.title} open={open}>
+  <Fragment slot="meta">
+    <span class="sr-only">Всего часов:</span>
+    {program.summary.total} ч
+  </Fragment>
+  <ProgramTable program={program} />
+</Accordion>

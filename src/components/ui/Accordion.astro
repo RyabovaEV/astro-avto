@@ -1,0 +1,58 @@
+---
+import { ChevronDown } from "lucide-astro";
+import { cn } from "@/utils/cn";
+
+interface Props {
+  title: string;
+  level?: 2 | 3 | 4 | 5 | 6;
+  open?: boolean;
+  name?: string;
+  id?: string;
+  class?: string;
+}
+
+const {
+  title,
+  level = 2,
+  open = false,
+  name,
+  id,
+  class: className = "",
+} = Astro.props as Props;
+
+type HeadingTag = `h${NonNullable<Props["level"]>}`;
+const Heading: HeadingTag = `h${level}`;
+const hasMeta = Astro.slots.has("meta");
+---
+
+<details
+  open={open}
+  name={name}
+  id={id}
+  class={cn(
+    "group border-border bg-card overflow-hidden rounded-xl border",
+    className,
+  )}
+>
+  <summary
+    class="focus-ring hover:bg-accent flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 focus-visible:outline-offset-[-2px] [&::-webkit-details-marker]:hidden"
+  >
+    <Heading class="text-foreground text-base font-semibold">{title}</Heading>
+    <span class="flex items-center gap-4">
+      {
+        hasMeta && (
+          <span class="text-banner-foreground-muted text-sm whitespace-nowrap">
+            <slot name="meta" />
+          </span>
+        )
+      }
+      <ChevronDown
+        class="text-primary size-4 shrink-0 transition-transform group-open:rotate-180"
+        aria-hidden="true"
+      />
+    </span>
+  </summary>
+  <div class="border-border border-t p-4 sm:p-6">
+    <slot />
+  </div>
+</details>

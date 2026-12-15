@@ -1,0 +1,21 @@
+---
+import type { Hours } from "@/schemas/program.schema";
+
+interface Props {
+  value: Hours | null;
+}
+
+const { value } = Astro.props as Props;
+const isEmpty = value === null || value === 0 || value === "0";
+---
+
+{
+  isEmpty ? (
+    <>
+      <span aria-hidden="true">—</span>
+      <span class="sr-only">нет</span>
+    </>
+  ) : (
+    <span>{value}</span>
+  )
+}
