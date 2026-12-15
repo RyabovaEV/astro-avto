@@ -1,5 +1,24 @@
 ---
+import Accordion from "@/components/ui/Accordion.astro";
+import Prose from "@/components/ui/Prose.astro";
 import PageLayout from "@/layouts/PageLayout.astro";
+import { getCollection, render } from "astro:content";
+
+const entries = (await getCollection("educationInfo")).toSorted(
+  (a, b) => a.data.order - b.data.order,
+);
+
+const orders = entries.map((entry) => entry.data.order);
+if (new Set(orders).size !== orders.length) {
+  throw new Error("Обнаружены дублирующиеся order в education-info");
+}
+
+const sections = await Promise.all(
+  entries.map(async (entry) => {
+    const { Content } = await render(entry);
+    return { id: entry.id, ...entry.data, Content };
+  }),
+);
 ---
 
 <PageLayout
@@ -7,7 +26,19 @@ import PageLayout from "@/layouts/PageLayout.astro";
   description="Документы и отчеты компании."
   sectionBase="/driving-school"
 >
-  <p>
-    Вы можете получить доступ к нашим документам и отчетам по следующим ссылкам:
-  </p>
+  {
+    sections.length === 0 ? (
+      <p>Сведения готовятся.</p>
+    ) : (
+      <div class="flex flex-col gap-4">
+        {sections.map(({ id, title, initiallyOpen, Content }) => (
+          <Accordion title={title} open={initiallyOpen} id={id}>
+            <Prose>
+              <Content />
+            </Prose>
+          </Accordion>
+        ))}
+      </div>
+    )
+  }
 </PageLayout>
