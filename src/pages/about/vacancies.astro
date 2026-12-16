@@ -1,5 +1,13 @@
 ---
+import VacancyCard from "@/components/sections/about/VacancyCard.astro";
+import Card from "@/components/ui/Card.astro";
+import { vacancies } from "@/data/vacancies/vacancies";
 import PageLayout from "@/layouts/PageLayout.astro";
+import { cleanPhoneNumber } from "@/scripts/cleanPhoneNumber";
+import { getPhonesBySignatures } from "@/scripts/getPhonesBySignatures";
+
+const [hrPhone] = await getPhonesBySignatures(["KADR"]);
+const hrTel = cleanPhoneNumber(hrPhone.phone);
 ---
 
 <PageLayout
@@ -7,8 +15,36 @@ import PageLayout from "@/layouts/PageLayout.astro";
   description="Вакансии и возможности для сотрудничества."
   sectionBase="/about"
 >
-  <p>
-    Вы можете ознакомиться с текущими вакансиями и возможностями для
-    сотрудничества по следующим ссылкам:
-  </p>
+  {
+    vacancies.length === 0 ? (
+      <Card class="text-center">
+        <p class="text-banner-foreground-muted text-sm">
+          Сейчас открытых вакансий нет.
+        </p>
+      </Card>
+    ) : (
+      <ul class="flex flex-col gap-4">
+        {vacancies.map((item) => (
+          <li>
+            <VacancyCard vacancy={item} />
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  <Card
+    variant="muted"
+    class="mt-6 flex flex-col items-center gap-2 p-5 text-center"
+  >
+    <p class="text-banner-foreground-muted text-sm">
+      По вопросам трудоустройства звоните
+    </p>
+    <a
+      href={`tel:${hrTel}`}
+      class="text-foreground hover:text-primary focus-ring rounded text-lg font-bold"
+    >
+      <span class="sr-only">{hrPhone.label}:</span>
+      {hrPhone.phone}
+    </a>
+  </Card>
 </PageLayout>
