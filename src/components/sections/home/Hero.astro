@@ -4,7 +4,9 @@ import RingsPattern from "@/components/backgrounds/RingsPattern.astro";
 import Button from "@/components/ui/Button.astro";
 ---
 
-<section class="from-background to-accent relative overflow-hidden bg-gradient-to-br">
+<section
+  class="from-background to-accent relative overflow-hidden bg-gradient-to-br"
+>
   <RingsPattern class="-bottom-[5%] -left-[5%] opacity-[0.3]" />
   <div
     class="container grid gap-10 py-16 sm:py-20 md:py-20 lg:grid-cols-2 lg:items-center lg:gap-16 lg:py-24"
@@ -12,7 +14,7 @@ import Button from "@/components/ui/Button.astro";
     <div class="max-w-xl">
       <GradientHighlight length={100} class="mb-4" />
       <h1
-        class="mb-4 text-3xl leading-tight font-bold tracking-tight text-foreground lg:text-4xl"
+        class="text-foreground mb-4 text-3xl leading-tight font-bold tracking-tight lg:text-4xl"
       >
         Добро пожаловать на официальный сайт ООО АВТО, ООО КПАП
       </h1>
@@ -32,7 +34,7 @@ import Button from "@/components/ui/Button.astro";
         <Button
           variant="outline"
           href="/about/contacts"
-          label="О компании"
+          label="О предприятии"
           iconRight="ChevronRight"
           size="lg"
         />
