@@ -1,24 +1,23 @@
 ---
 import GradientHighlight from "@/components/backgrounds/GradientHighlight.astro";
-import GradientPanel from "@/components/backgrounds/GradientPanel.astro";
 import RingsPattern from "@/components/backgrounds/RingsPattern.astro";
 import Button from "@/components/ui/Button.astro";
 ---
 
-<GradientPanel>
-  <RingsPattern class="-bottom-[5%] -left-[5%] opacity-[0.1]" />
+<section class="from-background to-accent relative overflow-hidden bg-gradient-to-br">
+  <RingsPattern class="-bottom-[5%] -left-[5%] opacity-[0.3]" />
   <div
     class="container grid gap-10 py-16 sm:py-20 md:py-20 lg:grid-cols-2 lg:items-center lg:gap-16 lg:py-24"
   >
     <div class="max-w-xl">
       <GradientHighlight length={100} class="mb-4" />
       <h1
-        class="mb-4 text-3xl leading-tight font-bold tracking-tight text-white lg:text-4xl"
+        class="mb-4 text-3xl leading-tight font-bold tracking-tight text-foreground lg:text-4xl"
       >
         Добро пожаловать на официальный сайт ООО АВТО, ООО КПАП
       </h1>
       <p
-        class="text-hero-foreground-muted mb-10 text-lg leading-relaxed sm:text-xl"
+        class="text-banner-foreground-muted mb-10 text-lg leading-relaxed sm:text-xl"
       >
         Регулярные маршруты по городу и району.
       </p>
@@ -31,7 +30,7 @@ import Button from "@/components/ui/Button.astro";
           size="lg"
         />
         <Button
-          variant="outlineHero"
+          variant="outline"
           href="/about/contacts"
           label="О компании"
           iconRight="ChevronRight"
@@ -48,4 +47,4 @@ import Button from "@/components/ui/Button.astro";
       />
     </div>
   </div>
-</GradientPanel>
+</section>
