@@ -1,0 +1,31 @@
+---
+import Card from "@/components/ui/Card.astro";
+import type { Vacancy } from "@/data/vacancies/vacancies";
+import { Check } from "lucide-astro";
+
+interface Props {
+  vacancy: Vacancy;
+}
+
+const { vacancy } = Astro.props as Props;
+---
+
+<Card tag="article" class="flex flex-col gap-5 p-5 sm:p-6">
+  <header class="flex flex-col gap-1">
+    <p class="text-banner-foreground-muted text-sm">Требуется</p>
+    <h2 class="text-foreground text-xl font-bold">{vacancy.vacancy}</h2>
+  </header>
+  <ul class="flex flex-col gap-2 text-sm leading-relaxed">
+    {
+      vacancy.conditions.map((condition) => (
+        <li class="flex items-start gap-2">
+          <Check
+            class="text-primary mt-0.5 size-4 shrink-0"
+            aria-hidden="true"
+          />
+          <span class="text-foreground">{condition}</span>
+        </li>
+      ))
+    }
+  </ul>
+</Card>
