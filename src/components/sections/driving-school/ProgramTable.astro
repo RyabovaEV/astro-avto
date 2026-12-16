@@ -41,7 +41,9 @@ const examCell = cn(cellBase, "text-foreground");
   <caption class="sr-only">
     Учебный план: {program.title}
   </caption>
-  <thead class="bg-accent text-foreground max-md:sr-only">
+  <thead
+    class="bg-accent text-foreground border-border border-b max-md:sr-only"
+  >
     <tr role="row">
       <th
         role="columnheader"
@@ -78,7 +80,7 @@ const examCell = cn(cellBase, "text-foreground");
             role="rowheader"
             scope="rowgroup"
             colspan="5"
-            class="bg-secondary text-secondary-foreground px-4 py-2 text-left text-sm font-semibold max-md:block"
+            class="bg-accent/40 text-link-menu border-border border-b px-4 py-2 text-left text-sm font-semibold max-md:block"
           >
             {section.title}
           </th>
@@ -116,7 +118,7 @@ const examCell = cn(cellBase, "text-foreground");
   }
   <tfoot
     role="rowgroup"
-    class="bg-accent text-foreground font-semibold max-md:block"
+    class="bg-accent text-foreground border-border border-t font-semibold max-md:block"
   >
     <tr role="row" class="max-md:block max-md:p-4">
       <th
