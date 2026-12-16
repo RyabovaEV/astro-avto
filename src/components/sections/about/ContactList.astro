@@ -1,0 +1,65 @@
+---
+import Card from "@/components/ui/Card.astro";
+import { cleanPhoneNumber } from "@/scripts/cleanPhoneNumber";
+import { formatPhone } from "@/scripts/formatPhone";
+import type { Phone } from "@/scripts/getPhonesBySignatures";
+
+interface Props {
+  directorName: string;
+  deputyName: string;
+  phones: Phone[];
+  email: string;
+  address: string;
+}
+
+const { directorName, deputyName, phones, email, address } =
+  Astro.props as Props;
+
+const group = "flex flex-col gap-2 p-5";
+const term = "text-foreground text-sm font-semibold";
+const value = "text-foreground text-sm";
+const link =
+  "text-primary hover:text-btn-primary-hover focus-ring rounded-sm underline-offset-2 hover:underline";
+---
+
+<Card padding="none">
+  <dl class="divide-border divide-y">
+    <div class={group}>
+      <dt class={term}>Директор</dt>
+      <dd class={value}>{directorName}</dd>
+    </div>
+    <div class={group}>
+      <dt class={term}>Заместитель директора</dt>
+      <dd class={value}>{deputyName}</dd>
+    </div>
+    <div class={group}>
+      <dt class={term}>Телефоны</dt>
+      <dd>
+        <ul class="flex flex-col gap-2">
+          {
+            phones.map((p) => (
+              <li class="flex flex-wrap items-baseline justify-between gap-x-4 text-sm">
+                <span class="text-foreground">{p.label}</span>
+                <a href={`tel:${cleanPhoneNumber(p.phone)}`} class={link}>
+                  {formatPhone(p.phone)}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </dd>
+    </div>
+    <div class={group}>
+      <dt class={term}>Email</dt>
+      <dd class={value}>
+        <a href={`mailto:${email}`} class={link}>{email}</a>
+      </dd>
+    </div>
+    <div class={group}>
+      <dt class={term}>Адрес</dt>
+      <dd class={value}>
+        <address class="not-italic">{address}</address>
+      </dd>
+    </div>
+  </dl>
+</Card>
