@@ -1,5 +1,11 @@
 ---
+import DocumentList from "@/components/sections/about/DocumentList.astro";
 import PageLayout from "@/layouts/PageLayout.astro";
+import { getCollection } from "astro:content";
+
+const documents = (await getCollection("documents")).toSorted(
+  (a, b) => Number(a.id) - Number(b.id),
+);
 ---
 
 <PageLayout
@@ -7,7 +13,5 @@ import PageLayout from "@/layouts/PageLayout.astro";
   description="Документы и отчеты компании."
   sectionBase="/about"
 >
-  <p>
-    Вы можете получить доступ к нашим документам и отчетам по следующим ссылкам:
-  </p>
+  <DocumentList documents={documents} />
 </PageLayout>

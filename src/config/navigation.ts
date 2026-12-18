@@ -68,10 +68,6 @@ export const navSections: NavSection[] = [
         slug: "documents",
       },
       {
-        label: "Новости",
-        slug: "news",
-      },
-      {
         label: "История",
         slug: "history",
       },

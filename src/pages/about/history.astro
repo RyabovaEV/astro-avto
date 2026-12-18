@@ -1,5 +1,13 @@
 ---
+import Prose from "@/components/ui/Prose.astro";
 import PageLayout from "@/layouts/PageLayout.astro";
+import { render, getEntry } from "astro:content";
+
+const entry = await getEntry("history", "history");
+if (!entry) {
+  throw new Error("История OOO АВТО не найдена");
+}
+const { Content } = await render(entry);
 ---
 
 <PageLayout
@@ -7,8 +15,7 @@ import PageLayout from "@/layouts/PageLayout.astro";
   description="История компании и ключевые события."
   sectionBase="/about"
 >
-  <p>
-    Вы можете получить доступ к нашей истории и ключевым событиям по следующим
-    ссылкам:
-  </p>
+  <Prose>
+    <Content />
+  </Prose>
 </PageLayout>

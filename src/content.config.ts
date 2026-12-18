@@ -62,6 +62,14 @@ const educationInfo = defineCollection({
   }),
 });
 
+const history = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/about" }),
+  schema: z.object({
+    title: z.string().min(1),
+    description: z.string().min(1),
+  }),
+});
+
 export const collections = {
   news,
   phones,
@@ -72,4 +80,5 @@ export const collections = {
   routesCityUpcoming,
   drivingSchool,
   educationInfo,
+  history,
 };

@@ -4,10 +4,19 @@ import * as Icons from "lucide-astro";
 
 interface Props {
   icon: keyof typeof Icons;
-  class: string;
+  size?: "sm" | "md";
+  class?: string;
 }
 
-const { icon, class: className = "" } = Astro.props as Props;
+const { icon, size = "md", class: className = "" } = Astro.props as Props;
+
+const sizes: Record<
+  NonNullable<Props["size"]>,
+  { tile: string; icon: string }
+> = {
+  sm: { tile: "p-2 rounded-md", icon: "size-4" },
+  md: { tile: "p-4 rounded-lg", icon: "size-6" },
+};
 
 const IconComponent = Icons[icon];
 ---
@@ -15,9 +24,10 @@ const IconComponent = Icons[icon];
 <div
   class={cn(
     "bg-secondary flex shrink-0 items-center justify-center rounded-lg p-4",
+    sizes[size].tile,
     className,
   )}
   aria-hidden="true"
 >
-  <IconComponent class="text-primary h-6 w-6" />
+  <IconComponent class={cn("text-primary", sizes[size].icon)} />
 </div>

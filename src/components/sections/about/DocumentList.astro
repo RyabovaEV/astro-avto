@@ -1,0 +1,43 @@
+---
+import Card from "@/components/ui/Card.astro";
+import IconTile from "@/components/ui/IconTile.astro";
+import { ExternalLink } from "lucide-astro";
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  documents: CollectionEntry<"documents">[];
+}
+
+const { documents } = Astro.props as Props;
+---
+
+{
+  documents.length === 0 ? (
+    <p class="text-banner-foreground-muted text-center text-sm">
+      Документов пока нет.
+    </p>
+  ) : (
+    <Card tag="ul" padding="none" class="divide-border divide-y">
+      {documents.map(({ data }) => (
+        <li>
+          <a
+            href={data.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:bg-accent focus-ring flex items-center gap-3 px-4 py-2.5 text-sm focus-visible:outline-offset-[-2px]"
+          >
+            <IconTile icon="FileText" size="sm" />
+            <span class="text-foreground grow leading-snug">
+              {data.title}
+              <span class="sr-only">(откроется в новой вкладке)</span>
+            </span>
+            <ExternalLink
+              class="text-banner-foreground-muted size-4 shrink-0"
+              aria-hidden="true"
+            />
+          </a>
+        </li>
+      ))}
+    </Card>
+  )
+}
