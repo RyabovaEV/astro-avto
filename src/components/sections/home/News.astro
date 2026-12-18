@@ -1,6 +1,5 @@
 ---
 import Section from "@/components/ui/Section.astro";
-import Button from "@/components/ui/Button.astro";
 import Card from "@/components/ui/Card.astro";
 import { getCollection } from "astro:content";
 import MarkdownText from "@/components/ui/MarkdownText.astro";
@@ -21,13 +20,6 @@ const latestNews = sortedNews.slice(0, 3);
   description="Последние новости и события компании."
   id="news"
 >
-  <Button
-    slot="action"
-    variant="outline"
-    href="/"
-    label="Все новости"
-    iconRight="ChevronRight"
-  />
   {
     latestNews.length === 0 ? (
       <Card padding="md" class="text-center">

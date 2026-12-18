@@ -3,7 +3,7 @@ import { z } from "astro/zod";
 
 const organizationSchema = z.object({
   name: z.string(),
-  email: z.string().email(),
+  email: z.email(),
   address: z.string(),
   workingHours: z.string(),
   lunchBreak: z.string(),

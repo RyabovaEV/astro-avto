@@ -9,6 +9,7 @@ import {
   type ScheduleType,
 } from "@/data/routes/routes";
 import { scheduleMeta } from "@/data/routes/schedule-meta";
+import { assertScheduleActual } from "@/scripts/checkScheduleActuality";
 import PageLayout from "@/layouts/PageLayout.astro";
 import { getSection } from "@/utils/navigation";
 import type { GetStaticPaths } from "astro";
@@ -34,6 +35,11 @@ if (!parsedType.success) {
 const scheduleType: ScheduleType = parsedType.data;
 
 const { current, upcoming } = scheduleMeta;
+
+assertScheduleActual(scheduleMeta, {
+  failOnExpired:
+    import.meta.env.PROD && process.env.ALLOW_EXPIRED_SCHEDULE !== "1",
+});
 
 const currentRoutes = getRoutes(current.dataset, scheduleType);
 const upcomingRoutes = upcoming

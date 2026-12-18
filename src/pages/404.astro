@@ -1,0 +1,40 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Button from "@/components/ui/Button.astro";
+import GradientHighlight from "@/components/backgrounds/GradientHighlight.astro";
+---
+
+<Layout
+  title="Страница не найдена"
+  description="Такой страницы нет. Вернитесь на главную или откройте расписание."
+>
+  <section
+    class="container flex min-h-[60vh] flex-col items-center justify-center gap-6 py-12 text-center"
+    aria-labelledby="not-found-title"
+  >
+    <p class="text-primary text-7xl font-bold sm:text-8xl" aria-hidden="true">
+      404
+    </p>
+    <GradientHighlight length={80} />
+    <h1
+      id="not-found-title"
+      class="text-foreground text-2xl font-bold tracking-tight md:text-3xl"
+    >
+      Страница не найдена
+    </h1>
+    <p class="text-banner-foreground-muted max-w-prose">
+      Возможно, ссылка устарела или адрес введён с ошибкой. Перейдите на главную
+      или посмотрите расписание.
+    </p>
+    <div class="flex flex-wrap justify-center gap-4">
+      <Button href="/" label="На главную" size="lg" />
+      <Button
+        variant="outline"
+        href="/schedule/suburban"
+        label="Расписание"
+        iconLeft="CalendarCheck"
+        size="lg"
+      />
+    </div>
+  </section>
+</Layout>

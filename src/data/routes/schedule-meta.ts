@@ -1,4 +1,4 @@
-import { ISO_DATE_REGEX } from "@/scripts/isoDate";
+import rawScheduleMeta from "./schedule-meta.json";
 import { z } from "astro/zod";
 
 const datasetSchema = z.enum([
@@ -9,24 +9,19 @@ const datasetSchema = z.enum([
   "winter2",
 ]);
 
+const isoDateSchema = z.iso.date({
+  error: "Дата должна быть в формате YYYY-MM-DD",
+});
+
 const schedulePeriodSchema = z
   .object({
-    validFrom: z
-      .string()
-      .regex(ISO_DATE_REGEX, {
-        message: "Дата начала должна быть в формате ISO (YYYY-MM-DD)",
-      })
-      .refine((s) => !Number.isNaN(Date.parse(s))),
-    validTo: z
-      .string()
-      .regex(ISO_DATE_REGEX, {
-        message: "Дата окончания должна быть в формате ISO (YYYY-MM-DD)",
-      })
-      .refine((s) => !Number.isNaN(Date.parse(s))),
+    validFrom: isoDateSchema,
+    validTo: isoDateSchema,
     dataset: datasetSchema,
   })
   .refine((data) => data.validTo >= data.validFrom, {
-    message: "Дата окончания должна быть не раньше даты начала",
+    error: "Дата окончания должна быть не раньше даты начала",
+    path: ["validTo"],
   });
 
 const scheduleMetaSchema = z
@@ -35,33 +30,26 @@ const scheduleMetaSchema = z
     upcoming: schedulePeriodSchema.nullable(),
   })
   .refine(
-    (meta) => {
-      if (meta.upcoming === null) {
-        return true;
-      }
-      return meta.upcoming.validFrom >= meta.current.validTo;
-    },
+    (meta) =>
+      meta.upcoming === null || meta.upcoming.validFrom > meta.current.validTo,
     {
-      message:
-        "Дата начала следующего периода должна быть после даты окончания текущего периода",
+      error: "Следующий период должен начинаться после окончания текущего",
+      path: ["upcoming", "validFrom"],
     },
   );
 
 export type SchedulePeriod = z.infer<typeof schedulePeriodSchema>;
-
 export type Dataset = z.infer<typeof datasetSchema>;
-
 export type ScheduleMeta = z.infer<typeof scheduleMetaSchema>;
 
-export const scheduleMeta = scheduleMetaSchema.parse({
-  current: {
-    validFrom: "2026-10-01",
-    validTo: "2026-10-31",
-    dataset: "autumn",
-  },
-  upcoming: {
-    validFrom: "2026-11-01",
-    validTo: "2026-12-31",
-    dataset: "winter1",
-  },
-});
+export function parseScheduleMeta(raw: unknown): ScheduleMeta {
+  const result = scheduleMetaSchema.safeParse(raw);
+  if (!result.success) {
+    throw new Error(
+      `Ошибка в schedule-meta.json:\n${z.prettifyError(result.error)}`,
+    );
+  }
+  return result.data;
+}
+
+export const scheduleMeta = parseScheduleMeta(rawScheduleMeta);
