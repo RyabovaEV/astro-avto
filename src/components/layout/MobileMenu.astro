@@ -12,7 +12,7 @@ interface Props {
 const { sections, phones } = Astro.props as Props;
 ---
 
-<details class="lg:hidden">
+<details class="lg:hidden" data-mobile-menu>
   <summary class="burger focus-ring" aria-label="Меню">
     <span class="burgerLine"></span>
     <span class="burgerLine"></span>
@@ -29,6 +29,22 @@ const { sections, phones } = Astro.props as Props;
     </div>
   </div>
 </details>
+
+<script>
+  document.addEventListener("keydown", (event: KeyboardEvent) => {
+    if (event.key !== "Escape") {
+      return;
+    }
+    const menu = document.querySelector<HTMLDetailsElement>(
+      "details[data-mobile-menu][open]",
+    );
+    if (!menu) {
+      return;
+    }
+    menu.open = false;
+    menu.querySelector<HTMLElement>("summary")?.focus();
+  });
+</script>
 
 <style>
   .burger {
