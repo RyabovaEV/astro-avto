@@ -1,6 +1,7 @@
 ---
 import RouteNotes from "@/components/sections/schedule/RouteNotes.astro";
 import RouteTable from "@/components/sections/schedule/RouteTable.astro";
+import ScheduleLegend from "@/components/sections/schedule/ScheduleLegend.astro";
 import ScheduleSwitcher from "@/components/sections/schedule/ScheduleSwitcher.astro";
 import SchedulePeriod from "@/components/ui/SchedulePeriod.astro";
 import {
@@ -10,6 +11,7 @@ import {
 } from "@/data/routes/routes";
 import { scheduleMeta } from "@/data/routes/schedule-meta";
 import { assertScheduleActual } from "@/scripts/checkScheduleActuality";
+import { formatPeriod } from "@/scripts/formatDate";
 import PageLayout from "@/layouts/PageLayout.astro";
 import { getSection } from "@/utils/navigation";
 import type { GetStaticPaths } from "astro";
@@ -41,6 +43,11 @@ assertScheduleActual(scheduleMeta, {
     import.meta.env.PROD && process.env.ALLOW_EXPIRED_SCHEDULE !== "1",
 });
 
+const getCaption = (validFrom: string, validTo: string): string => {
+  const period = formatPeriod(validFrom, validTo);
+  return `Расписание маршрутов: ${tab.label.toLowerCase()}, период с ${period.start} по ${period.end}`;
+};
+
 const currentRoutes = getRoutes(current.dataset, scheduleType);
 const upcomingRoutes = upcoming
   ? getRoutes(upcoming.dataset, scheduleType)
@@ -69,7 +76,7 @@ const upcomingRoutes = upcoming
     <div slot="current" data-schedule-variant="current">
       <RouteTable
         routes={currentRoutes}
-        caption={`Расписание ${tab.label} на период с ${current.validFrom} по ${current.validTo}`}
+        caption={getCaption(current.validFrom, current.validTo)}
       />
     </div>
     {
@@ -77,7 +84,7 @@ const upcomingRoutes = upcoming
         <div slot="upcoming" data-schedule-variant="upcoming">
           <RouteTable
             routes={upcomingRoutes}
-            caption={`Расписание ${tab.label} на период с ${upcoming.validFrom} по ${upcoming.validTo}`}
+            caption={getCaption(upcoming.validFrom, upcoming.validTo)}
           />
         </div>
       )
@@ -93,6 +100,7 @@ const upcomingRoutes = upcoming
       )
     }
   </ScheduleSwitcher>
+  <ScheduleLegend />
   <p class="text-muted-foreground mt-6 text-sm italic">
     * В процессе перевозок возможны изменения и дополнения в расписании, о чем
     будет дополнительно информировано.

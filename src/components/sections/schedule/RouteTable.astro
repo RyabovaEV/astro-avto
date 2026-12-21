@@ -93,17 +93,25 @@ const cellClass =
                 <td
                   role="cell"
                   colspan="2"
-                  data-label="Отправление"
+                  data-label={columnHeaders[2]}
                   class="max-md:before:text-banner-foreground-muted px-4 py-3 align-top max-md:block max-md:p-0 max-md:before:mb-1 max-md:before:block max-md:before:text-xs max-md:before:uppercase max-md:before:content-[attr(data-label)]"
                 >
                   <DepartureCell departures={route.departuresFromStart} />
                 </td>
               ) : (
                 <>
-                  <td role="cell" data-label="Отправление" class={cellClass}>
+                  <td
+                    role="cell"
+                    data-label={columnHeaders[2]}
+                    class={cellClass}
+                  >
                     <DepartureCell departures={route.departuresFromStart} />
                   </td>
-                  <td role="cell" data-label="Прибытие" class={cellClass}>
+                  <td
+                    role="cell"
+                    data-label={columnHeaders[3]}
+                    class={cellClass}
+                  >
                     <DepartureCell departures={route.departuresFromEnd} />
                   </td>
                 </>

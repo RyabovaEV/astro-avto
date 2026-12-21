@@ -1,0 +1,28 @@
+---
+import Card from "@/components/ui/Card.astro";
+
+const abbreviations = [
+  { short: "р.д.", full: "рабочие дни" },
+  { short: "вых.д.", full: "выходные дни" },
+  { short: "кр.вс.", full: "кроме воскресенья" },
+  { short: "кр.пт.", full: "кроме пятницы" },
+] as const;
+---
+
+<Card aria-labelledby="schedule-legend-title" class="mt-6">
+  <h2 id="schedule-legend-title" class="text-foreground text-sm font-semibold">
+    Условные обозначения
+  </h2>
+  <dl
+    class="text-banner-foreground-muted mt-2 flex flex-wrap gap-x-6 gap-y-1 text-sm"
+  >
+    {
+      abbreviations.map(({ short, full }) => (
+        <div class="flex gap-1.5">
+          <dt class="text-foreground font-medium">{short}</dt>
+          <dd>— {full}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</Card>
