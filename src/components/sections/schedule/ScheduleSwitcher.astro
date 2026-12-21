@@ -10,7 +10,7 @@ const { upcomingFrom } = Astro.props as Props;
 const upcomingLabel = upcomingFrom ? formatDate(new Date(upcomingFrom)) : null;
 
 const styleBtn =
-  "focus-ring rounded-md px-4 py-1.5 text-sm font-medium whitespace-nowrap " +
+  "focus-ring flex items-center rounded-md px-4 text-sm font-medium whitespace-nowrap " +
   "text-banner-foreground-muted hover:text-foreground transition-colors " +
   "aria-pressed:bg-card aria-pressed:text-foreground aria-pressed:font-semibold " +
   "aria-pressed:shadow-sm";
@@ -37,7 +37,7 @@ const styleBtn =
             <div
               role="group"
               aria-labelledby="schedule-version-label"
-              class="border-border bg-accent/40 inline-flex gap-1 rounded-lg border p-1"
+              class="border-border bg-accent/40 inline-flex min-h-10 gap-1 rounded-lg border p-1"
             >
               <button
                 type="button"
