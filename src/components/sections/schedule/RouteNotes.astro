@@ -6,9 +6,10 @@ import { Info } from "lucide-astro";
 interface Props {
   routes: Route[];
   idPrefix: "current" | "upcoming";
+  periodLabel?: string;
 }
 
-const { routes, idPrefix } = Astro.props as Props;
+const { routes, idPrefix, periodLabel } = Astro.props as Props;
 
 const notes = routes.flatMap((route) =>
   route.comments.map((comment) => ({
@@ -30,7 +31,10 @@ const headingId = `${idPrefix}-notes-title`;
           class="text-foreground flex items-center gap-2 text-lg font-semibold"
         >
           <Info class="text-primary size-4" aria-hidden="true" />
-          Примечания к расписанию
+          <span>
+            Примечания к расписанию
+            {periodLabel && <span data-schedule-nojs> {periodLabel}</span>}
+          </span>
         </h2>
         <ul class="mt-4 flex flex-col gap-3">
           {notes.map((note) => (

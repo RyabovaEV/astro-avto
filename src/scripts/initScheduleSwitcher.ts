@@ -30,9 +30,7 @@ export function initScheduleSwitcher() {
   }
 
   const showVariant = (next: ScheduleVariant) => {
-    variants.forEach((variant) => {
-      variant.hidden = variant.dataset.scheduleVariant !== next;
-    });
+    document.documentElement.dataset.scheduleActive = next;
 
     buttons.forEach((button) => {
       button.setAttribute(

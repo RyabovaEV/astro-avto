@@ -43,6 +43,11 @@ assertScheduleActual(scheduleMeta, {
     import.meta.env.PROD && process.env.ALLOW_EXPIRED_SCHEDULE !== "1",
 });
 
+const currentLabel = `до ${formatPeriod(current.validFrom, current.validTo).end}`;
+const upcomingLabel = upcoming
+  ? `с ${formatPeriod(upcoming.validFrom, upcoming.validTo).start}`
+  : null;
+
 const getCaption = (validFrom: string, validTo: string): string => {
   const period = formatPeriod(validFrom, validTo);
   return `Расписание маршрутов: ${tab.label.toLowerCase()}, период с ${period.start} по ${period.end}`;
@@ -74,6 +79,9 @@ const upcomingRoutes = upcoming
       )
     }
     <div slot="current" data-schedule-variant="current">
+      <h2 data-schedule-nojs class="text-foreground mb-3 text-lg font-semibold">
+        Расписание {currentLabel}
+      </h2>
       <RouteTable
         routes={currentRoutes}
         caption={getCaption(current.validFrom, current.validTo)}
@@ -82,6 +90,12 @@ const upcomingRoutes = upcoming
     {
       upcomingRoutes && upcoming && (
         <div slot="upcoming" data-schedule-variant="upcoming">
+          <h2
+            data-schedule-nojs
+            class="text-foreground mt-8 mb-3 text-lg font-semibold"
+          >
+            Расписание {upcomingLabel}
+          </h2>
           <RouteTable
             routes={upcomingRoutes}
             caption={getCaption(upcoming.validFrom, upcoming.validTo)}
@@ -90,12 +104,20 @@ const upcomingRoutes = upcoming
       )
     }
     <div slot="current-notes" data-schedule-variant="current">
-      <RouteNotes routes={currentRoutes} idPrefix="current" />
+      <RouteNotes
+        routes={currentRoutes}
+        idPrefix="current"
+        periodLabel={currentLabel}
+      />
     </div>
     {
       upcomingRoutes && upcoming && (
         <div slot="upcoming-notes" data-schedule-variant="upcoming">
-          <RouteNotes routes={upcomingRoutes} idPrefix="upcoming" />
+          <RouteNotes
+            routes={upcomingRoutes}
+            idPrefix="upcoming"
+            periodLabel={upcomingLabel ?? undefined}
+          />
         </div>
       )
     }

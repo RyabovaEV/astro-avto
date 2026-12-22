@@ -24,6 +24,16 @@ const hasPairs = [
   ...hourColumns.map((c) => program.summary[c.key]),
 ].some((v: Hours) => typeof v === "string" && v.includes("/"));
 
+const hasComplexExam = program.sections.some((section) =>
+  section.subjects.some((subject) => subject.exam === "КЗ"),
+);
+
+const notes = [
+  hasPairs &&
+    "Если указано два значения через «/», первое относится к механической трансмиссии, второе к автоматической.",
+  hasComplexExam && "КЗ — комплексный зачёт.",
+].filter(Boolean);
+
 const cellBase =
   "px-4 py-3 align-top max-md:flex max-md:items-baseline max-md:justify-between max-md:gap-4 max-md:p-0 max-md:py-1 " +
   "max-md:before:text-banner-foreground-muted max-md:before:text-xs max-md:before:uppercase " +
@@ -35,7 +45,7 @@ const examCell = cn(cellBase, "text-foreground");
 
 <table
   role="table"
-  aria-describedby={hasPairs ? noteId : undefined}
+  aria-describedby={notes.length > 0 ? noteId : undefined}
   class="w-full border-collapse text-sm max-md:block md:table-fixed"
 >
   <caption class="sr-only">
@@ -107,8 +117,10 @@ const examCell = cn(cellBase, "text-foreground");
                 <abbr title="Комплексный зачёт" class="no-underline">
                   КЗ
                 </abbr>
+              ) : subject.exam === "Зачет" ? (
+                "Зачёт"
               ) : (
-                <HoursValue value={subject.exam === null ? null : 1} />
+                <HoursValue value={null} />
               )}
             </td>
           </tr>
@@ -140,10 +152,9 @@ const examCell = cn(cellBase, "text-foreground");
   </tfoot>
 </table>
 {
-  hasPairs && (
+  notes.length > 0 && (
     <p id={noteId} class="text-banner-foreground-muted px-4 py-3 text-xs">
-      Если указано два значения через «/», первое относится к механической
-      трансмиссии, второе к автоматической.
+      {notes.join(" ")}
     </p>
   )
 }
