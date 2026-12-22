@@ -7,8 +7,6 @@ const files = import.meta.glob("/src/data/routes/*.json", {
   import: "default",
 });
 
-console.log(Object.keys(files));
-
 export const scheduleTypeSchema = z.enum(["city", "suburban"]);
 
 export type ScheduleType = z.infer<typeof scheduleTypeSchema>;

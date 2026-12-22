@@ -1,0 +1,442 @@
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+new file mode 100644
+index 0000000..b84c92c
+--- /dev/null
++++ b/.github/workflows/ci.yml
+@@ -0,0 +1,31 @@
++name: CI
++
++on:
++  push:
++    branches: [main]
++  pull_request:
++
++permissions:
++  contents: read
++
++concurrency:
++  group: ci-${{ github.ref }}
++  cancel-in-progress: true
++
++jobs:
++  verify:
++    runs-on: ubuntu-latest
++    timeout-minutes: 10
++    steps:
++      - uses: actions/checkout@v4
++
++      - uses: actions/setup-node@v4
++        with:
++          node-version: 22
++          cache: npm
++
++      - run: npm ci
++      - run: npm run check
++      - run: npm run lint
++      - run: npm run test
++      - run: npm run build
+diff --git a/package.json b/package.json
+index 77c5f68..8b599ee 100644
+--- a/package.json
++++ b/package.json
+@@ -14,3 +14,6 @@
+     "lint:fix": "eslint . --fix",
+-    "format": "prettier --write ."
++    "format": "prettier --write .",
++    "check": "astro check",
++    "test": "vitest run",
++    "test:watch": "vitest"
+   },
+@@ -41,3 +44,4 @@
+     "prettier-plugin-tailwindcss": "^0.8.1",
+-    "typescript-eslint": "^8.67.0"
++    "typescript-eslint": "^8.67.0",
++    "vitest": "^5.1.2"
+   }
+diff --git a/src/data/routes/routes.test.ts b/src/data/routes/routes.test.ts
+new file mode 100644
+index 0000000..db380af
+--- /dev/null
++++ b/src/data/routes/routes.test.ts
+@@ -0,0 +1,38 @@
++import { describe, expect, it } from "vitest";
++import { getRoutes, type ScheduleType } from "./routes";
++import { scheduleMeta, type Dataset } from "./schedule-meta";
++
++const datasets: Dataset[] = [
++  "winter1",
++  "spring",
++  "summer",
++  "autumn",
++  "winter2",
++];
++const types: ScheduleType[] = ["city", "suburban"];
++
++describe("getRoutes: данные из CRM", () => {
++  describe.each(datasets.flatMap((d) => types.map((t) => [d, t] as const)))(
++    "%s-%s",
++    (dataset, type) => {
++      it("файл существует и проходит проверку схемой", () => {
++        expect(() => getRoutes(dataset, type)).not.toThrow();
++      });
++    },
++  );
++
++  it.each(types)("наборы из schedule-meta.json не пустые: %s", (type) => {
++    expect(
++      getRoutes(scheduleMeta.current.dataset, type).length,
++    ).toBeGreaterThan(0);
++    if (scheduleMeta.upcoming) {
++      expect(
++        getRoutes(scheduleMeta.upcoming.dataset, type).length,
++      ).toBeGreaterThan(0);
++    }
++  });
++
++  it("бросает ошибку для несуществующего набора данных", () => {
++    expect(() => getRoutes("winter3" as Dataset, "city")).toThrow("не найдены");
++  });
++});
+diff --git a/src/data/routes/routes.ts b/src/data/routes/routes.ts
+index 3cc299f..daa95cc 100644
+--- a/src/data/routes/routes.ts
++++ b/src/data/routes/routes.ts
+@@ -9,4 +9,2 @@ const files = import.meta.glob("/src/data/routes/*.json", {
+ 
+-console.log(Object.keys(files));
+-
+ export const scheduleTypeSchema = z.enum(["city", "suburban"]);
+diff --git a/src/data/routes/schedule-meta.test.ts b/src/data/routes/schedule-meta.test.ts
+new file mode 100644
+index 0000000..20e75b6
+--- /dev/null
++++ b/src/data/routes/schedule-meta.test.ts
+@@ -0,0 +1,77 @@
++import { describe, expect, it } from "vitest";
++import { parseScheduleMeta, scheduleMeta } from "./schedule-meta";
++
++const valid = {
++  current: {
++    validFrom: "2026-10-01",
++    validTo: "2026-10-31",
++    dataset: "autumn",
++  },
++  upcoming: {
++    validFrom: "2026-11-01",
++    validTo: "2026-12-31",
++    dataset: "winter1",
++  },
++};
++
++describe("parseScheduleMeta", () => {
++  it("принимает корректные данные", () => {
++    expect(parseScheduleMeta(valid)).toEqual(valid);
++  });
++
++  it("принимает upcoming: null", () => {
++    expect(parseScheduleMeta({ ...valid, upcoming: null }).upcoming).toBeNull();
++  });
++
++  it("отклоняет отсутствующий ключ upcoming", () => {
++    expect(() => parseScheduleMeta({ current: valid.current })).toThrow(
++      "schedule-meta.json",
++    );
++  });
++
++  it.each(["2026-02-31", "31.10.2026", "2026-10-31T00:00:00Z"])(
++    "отклоняет некорректную дату: %s",
++    (validTo) => {
++      expect(() =>
++        parseScheduleMeta({ ...valid, current: { ...valid.current, validTo } }),
++      ).toThrow("YYYY-MM-DD");
++    },
++  );
++
++  it("отклоняет период, где конец раньше начала", () => {
++    expect(() =>
++      parseScheduleMeta({
++        ...valid,
++        current: { ...valid.current, validTo: "2026-09-01" },
++      }),
++    ).toThrow("не раньше");
++  });
++
++  it("отклоняет перекрытие периодов в один день", () => {
++    expect(() =>
++      parseScheduleMeta({
++        ...valid,
++        upcoming: { ...valid.upcoming, validFrom: "2026-10-31" },
++      }),
++    ).toThrow("после окончания текущего");
++  });
++
++  it("отклоняет неизвестный набор данных", () => {
++    expect(() =>
++      parseScheduleMeta({
++        ...valid,
++        upcoming: { ...valid.upcoming, dataset: "winter3" },
++      }),
++    ).toThrow("schedule-meta.json");
++  });
++
++  it("отклоняет не объект", () => {
++    expect(() => parseScheduleMeta(null)).toThrow("schedule-meta.json");
++  });
++});
++
++describe("schedule-meta.json", () => {
++  it("проходит проверку схемой", () => {
++    expect(scheduleMeta.current.dataset).toBeTypeOf("string");
++  });
++});
+diff --git a/src/scripts/checkScheduleActuality.test.ts b/src/scripts/checkScheduleActuality.test.ts
+new file mode 100644
+index 0000000..c64657b
+--- /dev/null
++++ b/src/scripts/checkScheduleActuality.test.ts
+@@ -0,0 +1,68 @@
++import { afterEach, describe, expect, it, vi } from "vitest";
++import type { ScheduleMeta } from "@/data/routes/schedule-meta";
++import {
++  assertScheduleActual,
++  getScheduleExpiryIssue,
++  getTodayMoscow,
++} from "./checkScheduleActuality";
++
++const meta: ScheduleMeta = {
++  current: {
++    validFrom: "2026-11-01",
++    validTo: "2026-12-31",
++    dataset: "winter1",
++  },
++  upcoming: null,
++};
++
++afterEach(() => {
++  vi.restoreAllMocks();
++});
++
++describe("getTodayMoscow", () => {
++  it("возвращает московскую дату до полуночи по Москве", () => {
++    expect(getTodayMoscow(new Date("2026-12-31T20:59:59Z"))).toBe("2026-12-31");
++  });
++
++  it("переходит на следующий день в полночь по Москве", () => {
++    expect(getTodayMoscow(new Date("2026-12-31T21:00:00Z"))).toBe("2027-01-01");
++  });
++});
++
++describe("getScheduleExpiryIssue", () => {
++  it("возвращает null до окончания периода", () => {
++    expect(getScheduleExpiryIssue(meta, "2026-12-30")).toBeNull();
++  });
++
++  it("возвращает null в последний день периода", () => {
++    expect(getScheduleExpiryIssue(meta, "2026-12-31")).toBeNull();
++  });
++
++  it("возвращает сообщение на следующий день после окончания", () => {
++    expect(getScheduleExpiryIssue(meta, "2027-01-01")).toContain(
++      "до 2026-12-31",
++    );
++  });
++});
++
++describe("assertScheduleActual", () => {
++  it("бросает ошибку при истёкшем периоде, если включён failOnExpired", () => {
++    expect(() =>
++      assertScheduleActual(meta, { failOnExpired: true, today: "2027-01-01" }),
++    ).toThrow("schedule-meta.json");
++  });
++
++  it("только предупреждает при истёкшем периоде, если failOnExpired выключен", () => {
++    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
++    assertScheduleActual(meta, { failOnExpired: false, today: "2027-01-01" });
++    expect(warn).toHaveBeenCalledTimes(1);
++  });
++
++  it("ничего не делает для актуального периода", () => {
++    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
++    expect(() =>
++      assertScheduleActual(meta, { failOnExpired: true, today: "2026-12-31" }),
++    ).not.toThrow();
++    expect(warn).not.toHaveBeenCalled();
++  });
++});
+diff --git a/src/scripts/formatDate.test.ts b/src/scripts/formatDate.test.ts
+new file mode 100644
+index 0000000..23ff615
+--- /dev/null
++++ b/src/scripts/formatDate.test.ts
+@@ -0,0 +1,34 @@
++import { describe, expect, it } from "vitest";
++import { formatDate, formatPeriod, toISODate } from "./formatDate";
++import { formatPrice } from "./formatPrice";
++
++describe("formatDate", () => {
++  it("форматирует дату как ДД.ММ.ГГГГ", () => {
++    expect(formatDate(new Date("2026-12-31"))).toBe("31.12.2026");
++  });
++
++  it("не зависит от часового пояса: полночь UTC остаётся тем же днём", () => {
++    expect(formatDate(new Date("2027-01-01T00:00:00Z"))).toBe("01.01.2027");
++  });
++});
++
++describe("toISODate", () => {
++  it("возвращает дату в формате ГГГГ-ММ-ДД", () => {
++    expect(toISODate(new Date("2026-12-31T10:00:00Z"))).toBe("2026-12-31");
++  });
++});
++
++describe("formatPeriod", () => {
++  it("форматирует начало и конец периода", () => {
++    expect(formatPeriod("2026-11-01", "2026-12-31")).toEqual({
++      start: "01.11.2026",
++      end: "31.12.2026",
++    });
++  });
++});
++
++describe("formatPrice", () => {
++  it("разделяет разряды и добавляет неразрывный пробел перед «руб.»", () => {
++    expect(formatPrice(55000)).toMatch(/^55\s000\u00A0руб\.$/);
++  });
++});
+diff --git a/src/scripts/formatNote.test.ts b/src/scripts/formatNote.test.ts
+new file mode 100644
+index 0000000..48dc3d7
+--- /dev/null
++++ b/src/scripts/formatNote.test.ts
+@@ -0,0 +1,28 @@
++import { describe, expect, it } from "vitest";
++import { formatNote } from "./formatNote";
++
++describe("formatNote", () => {
++  it("возвращает пустую строку без дней и комментария", () => {
++    expect(formatNote([], null)).toBe("");
++  });
++
++  it("возвращает один день недели", () => {
++    expect(formatNote(["MON"], null)).toBe("пн.");
++  });
++
++  it("сортирует дни по порядку недели", () => {
++    expect(formatNote(["SUN", "WED", "MON"], null)).toBe("пн., ср., вс.");
++  });
++
++  it("возвращает только комментарий, если дней нет", () => {
++    expect(formatNote([], "р.д.")).toBe("р.д.");
++  });
++
++  it("объединяет дни и комментарий через разделитель", () => {
++    expect(formatNote(["TUE", "THU"], "Дуняково")).toBe("вт., чт. · Дуняково");
++  });
++
++  it("игнорирует пустой комментарий", () => {
++    expect(formatNote(["FRI"], "")).toBe("пт.");
++  });
++});
+diff --git a/src/scripts/formatPhone.test.ts b/src/scripts/formatPhone.test.ts
+new file mode 100644
+index 0000000..20f9901
+--- /dev/null
++++ b/src/scripts/formatPhone.test.ts
+@@ -0,0 +1,42 @@
++import { describe, expect, it } from "vitest";
++import { cleanPhoneNumber } from "./cleanPhoneNumber";
++import { formatPhone } from "./formatPhone";
++
++describe("cleanPhoneNumber", () => {
++  it("оставляет только цифры и плюс", () => {
++    expect(cleanPhoneNumber("+7 (81368) 46-750")).toBe("+78136846750");
++  });
++
++  it("заменяет ведущую 8 на +7", () => {
++    expect(cleanPhoneNumber("8 (81368) 46-750")).toBe("+78136846750");
++  });
++
++  it("не меняет номер без ведущей 8", () => {
++    expect(cleanPhoneNumber("46-750")).toBe("46750");
++  });
++
++  it("возвращает пустую строку для пустого ввода", () => {
++    expect(cleanPhoneNumber("")).toBe("");
++  });
++});
++
++describe("formatPhone", () => {
++  it("форматирует городской номер", () => {
++    expect(formatPhone("78136846750")).toBe("+7 (81368) 46-750");
++  });
++
++  it("форматирует мобильный номер", () => {
++    expect(formatPhone("89123456789")).toBe("+7 (912) 345-67-89");
++  });
++
++  it("принимает номер с разделителями", () => {
++    expect(formatPhone("+7 (912) 345-67-89")).toBe("+7 (912) 345-67-89");
++  });
++
++  it.each(["46-750", "12345678901", "+7 912 345", ""])(
++    "возвращает исходную строку, если номер не распознан: %j",
++    (raw) => {
++      expect(formatPhone(raw)).toBe(raw);
++    },
++  );
++});
+diff --git a/src/scripts/getScheduleVariant.test.ts b/src/scripts/getScheduleVariant.test.ts
+new file mode 100644
+index 0000000..96c9fec
+--- /dev/null
++++ b/src/scripts/getScheduleVariant.test.ts
+@@ -0,0 +1,33 @@
++import { describe, expect, it } from "vitest";
++import { getScheduleVariant } from "./getScheduleVariant";
++
++describe("getScheduleVariant", () => {
++  it("без будущего периода всегда возвращает current", () => {
++    expect(getScheduleVariant("2026-12-22", null)).toBe("current");
++  });
++
++  it("до начала будущего периода возвращает current", () => {
++    expect(getScheduleVariant("2026-12-31", "2027-01-01")).toBe("current");
++  });
++
++  it("в день начала будущего периода возвращает upcoming", () => {
++    expect(getScheduleVariant("2027-01-01", "2027-01-01")).toBe("upcoming");
++  });
++
++  it("после начала будущего периода возвращает upcoming", () => {
++    expect(getScheduleVariant("2027-02-15", "2027-01-01")).toBe("upcoming");
++  });
++
++  it.each(["22.12.2026", "2026-12-22T00:00:00Z", "", "2026-1-5"])(
++    "бросает ошибку для некорректного today: %j",
++    (today) => {
++      expect(() => getScheduleVariant(today, null)).toThrow("today");
++    },
++  );
++
++  it("бросает ошибку для некорректного validFrom", () => {
++    expect(() => getScheduleVariant("2026-12-22", "01.01.2027")).toThrow(
++      "validFrom",
++    );
++  });
++});
+diff --git a/vitest.config.ts b/vitest.config.ts
+new file mode 100644
+index 0000000..446d477
+--- /dev/null
++++ b/vitest.config.ts
+@@ -0,0 +1,10 @@
++/// <reference types="vitest/config" />
++
++import { getViteConfig } from "astro/config";
++
++export default getViteConfig({
++  test: {
++    include: ["src/**/*.test.ts"],
++    environment: "node",
++  },
++});

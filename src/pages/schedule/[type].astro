@@ -36,6 +36,22 @@ if (!parsedType.success) {
 
 const scheduleType: ScheduleType = parsedType.data;
 
+const pageMeta = {
+  suburban: {
+    title: "Расписание пригородных маршрутов",
+    description:
+      "Расписание пригородных маршрутов по району: время отправления от начальной и конечной остановок, примечания к рейсам.",
+  },
+  city: {
+    title: "Расписание городских маршрутов",
+    description:
+      "Расписание городских маршрутов: время отправления от начальной и конечной остановок, примечания к рейсам.",
+  },
+} satisfies Record<ScheduleType, { title: string; description: string }>;
+
+const { title: pageTitle, description: pageDescription } =
+  pageMeta[scheduleType];
+
 const { current, upcoming } = scheduleMeta;
 
 assertScheduleActual(scheduleMeta, {
@@ -60,8 +76,8 @@ const upcomingRoutes = upcoming
 ---
 
 <PageLayout
-  title={tab.label}
-  description="Актуальное расписание по городу и району"
+  title={pageTitle}
+  description={pageDescription}
   sectionBase="/schedule"
 >
   <ScheduleSwitcher upcomingFrom={upcoming?.validFrom ?? null}>
