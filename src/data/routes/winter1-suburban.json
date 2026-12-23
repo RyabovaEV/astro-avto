@@ -315,7 +315,7 @@
   },
   {
     "id": "79",
-    "number": "254г",
+    "number": "254г*",
     "name": "Кириши - Чирково - Городище",
     "isCircular": false,
     "departuresFromStart": [
@@ -399,7 +399,7 @@
   {
     "id": "81",
     "number": "255*",
-    "name": "Кирищи - Будогощь",
+    "name": "Кириши - Будогощь",
     "isCircular": false,
     "departuresFromStart": [
       {
@@ -578,7 +578,7 @@
   },
   {
     "id": "84",
-    "number": "257, 257б",
+    "number": "257, 257а",
     "name": "Кириши - Дубняги",
     "isCircular": false,
     "departuresFromStart": [
@@ -590,7 +590,7 @@
       {
         "time": "10:35",
         "dayOfWeek": [],
-        "comment": "вых.д. (Дуняково чт.)"
+        "comment": "вых.д. (Дуняково сб.)"
       },
       {
         "time": "13:50",
