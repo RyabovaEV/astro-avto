@@ -2,49 +2,50 @@
 @import "tailwindcss";
 
 :root {
-  --background: theme("colors.white");
-  --foreground: theme("colors.slate.900");
-  --card: theme("colors.white");
-  --card-foreground: theme("colors.slate.900");
-  --popover: theme("colors.white");
-  --popover-foreground: theme("colors.slate.900");
-  --primary: theme("colors.blue.600");
-  --primary-foreground: theme("colors.white");
-  --secondary: theme("colors.blue.100");
-  --secondary-foreground: theme("colors.blue.900");
-  --muted: theme("colors.blue.50");
-  --muted-foreground: theme("colors.slate.600");
-  --accent: theme("colors.blue.50");
-  --accent-foreground: theme("colors.blue.900");
-  --destructive: theme("colors.red.700");
-  --destructive-foreground: theme("colors.white");
-  --destructive-muted: theme("colors.red.50");
-  --border: theme("colors.blue.600 / 0.12");
-  --input: theme("colors.slate.200");
-  --ring: theme("colors.blue.600");
-  --highlight: theme("colors.cyan.400");
-  --footer-background: theme("colors.slate.900");
-  --footer-foreground: theme("colors.gray.400");
-  --footer-muted-foreground: theme("colors.slate.400");
+  --background: var(--color-white);
+  --foreground: var(--color-slate-900);
+  --card: var(--color-white);
+  --card-foreground: var(--color-slate-900);
+  --popover: var(--color-white);
+  --popover-foreground: var(--color-slate-900);
+  --primary: var(--color-blue-600);
+  --primary-foreground: var(--color-white);
+  --secondary: var(--color-blue-100);
+  --secondary-foreground: var(--color-blue-900);
+  --muted: var(--color-blue-50);
+  --muted-foreground: var(--color-slate-600);
+  --accent: var(--color-blue-50);
+  --accent-foreground: var(--color-blue-900);
+  --destructive: var(--color-red-700);
+  --destructive-foreground: var(--color-white);
+  --destructive-muted: var(--color-red-50);
+  --border: --alpha(var(--color-blue-600) / 12%);
+  --input: var(--color-slate-200);
+  --ring: var(--color-blue-600);
+  --highlight: var(--color-cyan-400);
+  --footer-background: var(--color-slate-900);
+  --footer-foreground: var(--color-gray-400);
+  --footer-muted-foreground: var(--color-slate-400);
   --link: #324b7a;
-  --subtitle: theme("colors.neutral.400");
-  --hero-foreground-muted: theme("colors.sky.300 / 0.9");
-  --btn-primary: theme("colors.blue.600");
-  --btn-primary-foreground: theme("colors.white");
-  --btn-primary-hover: theme("colors.blue.700");
+  --subtitle: var(--color-neutral-400);
+  --hero-foreground-muted: --alpha(var(--color-sky-300) / 90%);
+  --btn-primary: var(--color-blue-600);
+  --btn-primary-foreground: var(--color-white);
+  --btn-primary-hover: var(--color-blue-700);
   --btn-outline-hero: transparent;
-  --btn-outline-foreground-hero: theme("colors.white");
-  --btn-outline-hover-hero: theme("colors.white / 0.1");
-  --btn-outline-border-hero: theme("colors.blue.600");
+  --btn-outline-foreground-hero: var(--color-white);
+  --btn-outline-hover-hero: --alpha(var(--color-white) / 10%);
+  --btn-outline-border-hero: var(--color-blue-600);
   --btn-outline: transparent;
-  --btn-outline-foreground: theme("colors.blue.600");
-  --btn-outline-hover: theme("colors.blue.50");
-  --btn-outline-border: theme("colors.blue.600");
-  --banner-background: theme("colors.blue.50");
-  --banner-foreground: theme("colors.slate.900");
-  --banner-foreground-muted: theme("colors.slate.600");
+  --btn-outline-foreground: var(--color-blue-600);
+  --btn-outline-hover: var(--color-blue-50);
+  --btn-outline-border: var(--color-blue-600);
+  --banner-background: var(--color-blue-50);
+  --banner-foreground: var(--color-slate-900);
+  --banner-foreground-muted: var(--color-slate-600);
 
   --radius: 0.75rem;
+  --page-max-width: 75rem;
   --z-dropdown: 10;
   --z-header: 20;
   --z-burger: 30;
@@ -52,22 +53,24 @@
   --transition-duration: 0.2s;
   --gradient-primary: linear-gradient(
     to bottom right,
-    theme("colors.blue.900"),
-    theme("colors.blue.700")
+    var(--color-blue-900),
+    var(--color-blue-700)
   );
   --gradient-highlight: linear-gradient(
     to right,
-    theme("colors.blue.400"),
+    var(--color-blue-400),
     var(--highlight)
   );
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   color-scheme: light;
+}
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
@@ -122,17 +125,13 @@
   .bg-gradient-highlight {
     background-image: var(--gradient-highlight);
   }
-  .container {
-    margin-inline: auto;
-    padding-inline: theme(spacing.4);
-  }
 }
 
-@utility container {
+@utility page-container {
+  width: 100%;
+  max-width: var(--page-max-width);
   margin-inline: auto;
   padding-inline: --spacing(4);
-  max-width: 75rem;
-  width: 100%;
 }
 
 @layer components {

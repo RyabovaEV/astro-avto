@@ -1,7 +1,10 @@
 ---
 import IconTile from "@/components/ui/IconTile.astro";
 import { insurance } from "@/data/insurance/insurance";
+import { warnIfInsuranceExpiring } from "@/scripts/checkInsuranceActuality";
 import { formatDate, toISODate } from "@/scripts/formatDate";
+
+warnIfInsuranceExpiring(insurance);
 
 const number = insurance.number;
 const dateBegin = formatDate(insurance.dateBegin);
@@ -12,7 +15,7 @@ const dateEnd = formatDate(insurance.dateEnd);
   aria-label="Страхование перевозчика"
   class="bg-secondary border-border border-y"
 >
-  <div class="container py-7">
+  <div class="page-container py-7">
     <div class="flex flex-col items-start gap-7 sm:flex-row">
       <IconTile icon="Shield" class="bg-card" />
       <div class="flex flex-col gap-2">
@@ -27,7 +30,7 @@ const dateEnd = formatDate(insurance.dateEnd);
           Санкт-Петербург, пр. Московский, д. 155, заключены следующие договоры:
         </p>
         <p class="text-banner-foreground-muted text-sm">
-          OOO «АВТО»: № {number}, <span
+          ООО «АВТО»: № {number}, <span
             class="text-banner-foreground text-base font-semibold"
             >Срок страхования с <time datetime={toISODate(insurance.dateBegin)}
               >{dateBegin}</time

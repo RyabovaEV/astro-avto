@@ -20,7 +20,10 @@ const {
 const headingId = id + "-title";
 ---
 
-<section class={`section container ${className}`} aria-labelledby={headingId}>
+<section
+  class={`section page-container ${className}`}
+  aria-labelledby={headingId}
+>
   <SectionHeader
     title={title}
     description={description}

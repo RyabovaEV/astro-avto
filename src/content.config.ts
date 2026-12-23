@@ -1,7 +1,6 @@
 import { file, glob } from "astro/loaders";
 import { defineCollection } from "astro:content";
 import { z } from "astro/zod";
-import { routeSchema } from "./schemas/route.schema";
 
 const news = defineCollection({
   loader: file("src/data/news.json"),
@@ -29,26 +28,6 @@ const documents = defineCollection({
   }),
 });
 
-const routesSuburbanCurrent = defineCollection({
-  loader: file("src/data/routes/summer-suburban.json"),
-  schema: routeSchema,
-});
-
-const routesSuburbanUpcoming = defineCollection({
-  loader: file("src/data/routes/autumn-suburban.json"),
-  schema: routeSchema,
-});
-
-const routesCityCurrent = defineCollection({
-  loader: file("src/data/routes/summer-city.json"),
-  schema: routeSchema,
-});
-
-const routesCityUpcoming = defineCollection({
-  loader: file("src/data/routes/autumn-city.json"),
-  schema: routeSchema,
-});
-
 const drivingSchool = defineCollection({
   loader: glob({ pattern: "*.md", base: "./src/content/driving-school" }),
 });
@@ -74,10 +53,6 @@ export const collections = {
   news,
   phones,
   documents,
-  routesSuburbanCurrent,
-  routesSuburbanUpcoming,
-  routesCityCurrent,
-  routesCityUpcoming,
   drivingSchool,
   educationInfo,
   history,
