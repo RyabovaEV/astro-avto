@@ -1,0 +1,65 @@
+diff --git a/src/components/ui/BackToTop.astro b/src/components/ui/BackToTop.astro
+new file mode 100644
+index 0000000..6208ef8
+--- /dev/null
++++ b/src/components/ui/BackToTop.astro
+@@ -0,0 +1,40 @@
++---
++import { ArrowUp } from "lucide-astro";
++---
++
++<div
++  data-back-to-top-sentinel
++  class="pointer-events-none absolute top-0 left-0 h-100 w-px"
++  aria-hidden="true"
++>
++</div>
++<a
++  href="#top"
++  data-back-to-top
++  aria-label="Наверх"
++  class="focus-ring bg-btn-primary text-btn-primary-foreground hover:bg-btn-primary-hover invisible fixed right-4 bottom-4 z-(--z-dropdown) flex size-11 items-center justify-center rounded-full opacity-0 shadow-md transition-[opacity,visibility,background-color] data-visible:visible data-visible:opacity-100 sm:right-6 sm:bottom-6 print:hidden noscript:visible noscript:opacity-100"
++>
++  <ArrowUp class="size-5" aria-hidden="true" />
++</a>
++
++<script>
++  let observer: IntersectionObserver | undefined;
++
++  document.addEventListener("astro:page-load", () => {
++    observer?.disconnect();
++
++    const sentinel = document.querySelector<HTMLElement>(
++      "[data-back-to-top-sentinel]",
++    );
++    const link =
++      document.querySelector<HTMLAnchorElement>("[data-back-to-top]");
++    if (!sentinel || !link) return;
++
++    observer = new IntersectionObserver(([entry]) => {
++      if (entry) {
++        link.toggleAttribute("data-visible", !entry.isIntersecting);
++      }
++    });
++    observer.observe(sentinel);
++  });
++</script>
+diff --git a/src/layouts/Layout.astro b/src/layouts/Layout.astro
+index d3a49bc..d0c1392 100644
+--- a/src/layouts/Layout.astro
++++ b/src/layouts/Layout.astro
+@@ -2,6 +2,7 @@
+ import "../styles/global.css";
+ import Header from "../components/layout/Header.astro";
+ import Footer from "../components/layout/Footer.astro";
++import BackToTop from "../components/ui/BackToTop.astro";
+ import { ClientRouter } from "astro:transitions";
+ 
+ interface Props {
+@@ -77,5 +78,6 @@ const ogImageUrl = new URL("/images/og-image.png", Astro.site);
+       <slot />
+     </main>
+     <Footer />
++    <BackToTop />
+   </body>
+ </html>

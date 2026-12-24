@@ -104,4 +104,12 @@ const { sections, phones } = Astro.props as Props;
     box-shadow: 0 8px 16px -8px rgb(0 0 0 / 0.12);
     z-index: var(--z-mobile-menu);
   }
+
+  @media (min-height: 30rem) {
+    .panel {
+      max-height: calc(100dvh - var(--header-height));
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+  }
 </style>

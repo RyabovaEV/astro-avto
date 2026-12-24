@@ -4,7 +4,6 @@ import YandexMap from "@/components/ui/YandexMap.astro";
 import { organization } from "@/data/organization/organization";
 import PageLayout from "@/layouts/PageLayout.astro";
 import { getPhonesBySignatures } from "@/scripts/getPhonesBySignatures";
-import { ExternalLink } from "lucide-astro";
 
 const phones = await getPhonesBySignatures([
   "MAIN",
@@ -14,9 +13,7 @@ const phones = await getPhonesBySignatures([
   "ECON",
 ]);
 
-const mapQuery = encodeURIComponent("Кириши, пр. Победы, 20");
 const mapSrc = `https://yandex.ru/map-widget/v1/?um=constructor%3Aaf61be22668ab14b7ea27d4ca0c4764e22afd4c1f0cd53d84624df58ec442b9a&source=constructor`;
-const mapLink = `https://yandex.ru/maps/?text=${mapQuery}`;
 ---
 
 <PageLayout
@@ -39,17 +36,6 @@ const mapLink = `https://yandex.ru/maps/?text=${mapQuery}`;
         title="Карта проезда: Кириши, пр. Победы, д. 20"
         class="lg:aspect-auto lg:min-h-96 lg:flex-1"
       />
-      <a
-        href={mapLink}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-primary hover:text-btn-primary-hover focus-ring inline-flex w-fit items-center gap-2 rounded-sm text-sm font-medium underline-offset-2 hover:underline"
-      >
-        Открыть в Яндекс Картах<span class="sr-only"
-          >(откроется в новой вкладке)</span
-        >
-        <ExternalLink class="size-4" aria-hidden="true" />
-      </a>
     </div>
   </div>
 </PageLayout>

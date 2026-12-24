@@ -19,6 +19,7 @@ const baseStyle =
 
 <nav aria-label={ariaLabel} class="-m-1.5 mb-6">
   <ul
+    data-section-tabs
     class={cn(
       "flex gap-2 overflow-x-auto flex-nowrap lg:overflow-visible lg:flex-wrap p-1.5",
       className,
@@ -48,3 +49,9 @@ const baseStyle =
     }
   </ul>
 </nav>
+
+<script>
+  import { scrollToActiveTab } from "@/scripts/scrollToActiveTab";
+
+  document.addEventListener("astro:page-load", scrollToActiveTab);
+</script>

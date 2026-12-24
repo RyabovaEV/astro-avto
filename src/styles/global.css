@@ -1,6 +1,8 @@
 @import "@fontsource-variable/inter";
 @import "tailwindcss";
 
+@custom-variant tall (@media (min-height: 30rem));
+
 :root {
   --background: var(--color-white);
   --foreground: var(--color-slate-900);
@@ -46,6 +48,7 @@
 
   --radius: 0.75rem;
   --page-max-width: 75rem;
+  --header-height: 4.5rem;
   --z-dropdown: 10;
   --z-header: 20;
   --z-burger: 30;
@@ -148,6 +151,11 @@
   html {
     scroll-behavior: smooth;
     scrollbar-gutter: stable;
+  }
+  @media (min-height: 30rem) {
+    html {
+      scroll-padding-top: calc(var(--header-height) + 1rem);
+    }
   }
 
   body {

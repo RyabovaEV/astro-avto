@@ -18,6 +18,7 @@ const {
 } = Astro.props as Props;
 
 const headingId = id + "-title";
+const hasAction = Astro.slots.has("action");
 ---
 
 <section
@@ -30,9 +31,24 @@ const headingId = id + "-title";
     level={level}
     id={headingId}
   >
-    <slot name="action" slot="action" />
+    <Fragment slot="action">
+      {
+        hasAction && (
+          <div class="hidden shrink-0 sm:block">
+            <slot name="action" />
+          </div>
+        )
+      }
+    </Fragment>
   </SectionHeader>
   <div class="mt-8 sm:mt-16">
     <slot />
   </div>
+  {
+    hasAction && (
+      <div class="mt-4 flex flex-col sm:hidden">
+        <slot name="action" />
+      </div>
+    )
+  }
 </section>

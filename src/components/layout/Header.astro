@@ -9,15 +9,21 @@ import { getPhonesBySignatures } from "@/scripts/getPhonesBySignatures";
 const phones = await getPhonesBySignatures(["MAIN", "DISP"]);
 ---
 
-<header class="border-border relative border-b shadow-sm">
-  <div class="page-container flex items-center justify-between py-6 lg:py-8">
-    <Logo />
-    <nav class="hidden lg:block" aria-label="Основная навигация">
-      <NavLinks sections={navSections} variant="desktop" />
-    </nav>
-    <div class="hidden xl:block">
-      <PhoneList phones={phones} variant="desktop" />
+<header
+  class="border-border bg-background tall:sticky tall:top-0 relative z-(--z-header) border-b shadow-sm"
+>
+  <div
+    class="page-container flex min-h-(--header-height) items-center justify-between py-3 [&_img]:h-12 [&_img]:w-auto"
+  >
+    <div class="page-container flex items-center justify-between py-6 lg:py-8">
+      <Logo />
+      <nav class="hidden lg:block" aria-label="Основная навигация">
+        <NavLinks sections={navSections} variant="desktop" />
+      </nav>
+      <div class="hidden xl:block">
+        <PhoneList phones={phones} variant="desktop" />
+      </div>
+      <MobileMenu sections={navSections} phones={phones} />
     </div>
-    <MobileMenu sections={navSections} phones={phones} />
   </div>
 </header>
