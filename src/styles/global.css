@@ -45,6 +45,16 @@
   --banner-background: var(--color-blue-50);
   --banner-foreground: var(--color-slate-900);
   --banner-foreground-muted: var(--color-slate-600);
+  --surface-warm: var(--color-slate-50);
+  --success: var(--color-green-700);
+  --success-soft: var(--color-green-50);
+  --warning: var(--color-amber-700);
+  --warning-soft: var(--color-amber-50);
+  --surface-tint: color-mix(
+    in oklab,
+    var(--color-teal-50),
+    var(--color-cyan-50)
+  );
 
   --radius: 0.75rem;
   --page-max-width: 75rem;
@@ -64,6 +74,7 @@
     var(--color-blue-400),
     var(--highlight)
   );
+
   color-scheme: light;
 }
 
@@ -119,6 +130,13 @@
   --color-btn-outline-hover: var(--btn-outline-hover);
   --color-btn-outline-border: var(--btn-outline-border);
   --default-transition-duration: var(--transition-duration);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --shadow-soft: 0 8px 24px -12px --alpha(var(--color-blue-600) / 14%);
+  --color-surface-warm: var(--surface-warm);
+  --color-surface-tint: var(--surface-tint);
 }
 
 @layer utilities {

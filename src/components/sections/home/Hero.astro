@@ -2,21 +2,27 @@
 import GradientHighlight from "@/components/backgrounds/GradientHighlight.astro";
 import RingsPattern from "@/components/backgrounds/RingsPattern.astro";
 import Button from "@/components/ui/Button.astro";
+import { getSection, getSectionHref, getTabHref } from "@/utils/navigation";
+
+const scheduleSection = getSection("/schedule");
+const schoolSection = getSection("/driving-school");
+const linkClass =
+  "focus-ring border-border bg-background text-primary hover:border-primary block rounded-full border px-4 py-2 text-sm font-medium transition-[color,background-color,border-color,translate] motion-safe:hover:-translate-y-0.5 motion-safe:focus-visible:-translate-y-0.5";
 ---
 
 <section
-  class="from-background to-accent relative overflow-hidden bg-gradient-to-br"
+  class="from-background via-surface-warm to-surface-tint relative overflow-hidden bg-linear-to-br"
 >
   <RingsPattern class="-bottom-[5%] -left-[5%] opacity-[0.3]" />
   <div
-    class="page-container grid gap-10 py-16 sm:py-20 md:py-20 lg:grid-cols-2 lg:items-center lg:gap-16 lg:py-24"
+    class="page-container grid gap-10 py-16 sm:py-20 lg:grid-cols-2 lg:items-center lg:gap-16 lg:py-24"
   >
     <div class="max-w-xl">
       <GradientHighlight length={100} class="mb-4" />
       <h1
         class="text-foreground mb-4 text-3xl leading-tight font-bold tracking-tight lg:text-4xl"
       >
-        Добро пожаловать на официальный сайт ООО АВТО, ООО КПАП
+        Добро пожаловать на официальный сайт ООО&nbsp;АВТО, ООО&nbsp;КПАП
       </h1>
       <p
         class="text-banner-foreground-muted mb-10 text-lg leading-relaxed sm:text-xl"
@@ -30,6 +36,7 @@ import Button from "@/components/ui/Button.astro";
           label="Расписание маршрутов"
           iconLeft="CalendarCheck"
           size="lg"
+          class="motion-safe:hover:-translate-y-0.5 motion-safe:focus-visible:-translate-y-0.5"
         />
         <Button
           variant="outline"
@@ -37,8 +44,34 @@ import Button from "@/components/ui/Button.astro";
           label="О предприятии"
           iconRight="ChevronRight"
           size="lg"
+          class="group"
         />
       </div>
+      <nav
+        aria-labelledby="quick-links-label"
+        class="mt-6 flex flex-wrap items-center gap-3"
+      >
+        <span
+          id="quick-links-label"
+          class="text-banner-foreground-muted text-sm">Быстрый переход:</span
+        >
+        <ul class="flex flex-wrap gap-2">
+          {
+            scheduleSection.tabs.map((tab) => (
+              <li>
+                <a href={getTabHref(scheduleSection, tab)} class={linkClass}>
+                  {tab.label}
+                </a>
+              </li>
+            ))
+          }
+          <li>
+            <a href={getSectionHref(schoolSection)} class={linkClass}
+              >Автошкола</a
+            >
+          </li>
+        </ul>
+      </nav>
     </div>
     <div class="hidden items-center justify-center lg:flex">
       <img

@@ -36,7 +36,7 @@ const IconLeft = iconLeft ? Icons[iconLeft] : null;
 const IconRight = iconRight ? Icons[iconRight] : null;
 
 const baseStyles =
-  "focus-visible:ring-ring inline-flex cursor-pointer items-center justify-center gap-2 font-semibold transition-colors focus-visible:ring-2 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50";
+  "focus-visible:ring-ring inline-flex cursor-pointer items-center justify-center gap-2 font-semibold transition-[color,background-color,border-color,translate] focus-visible:ring-2 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50";
 
 const sizeStyles: Record<ButtonSize, string> = {
   sm: "px-3 py-1.5 text-sm",
@@ -71,5 +71,12 @@ const tagProps: LinkAttrs | ButtonAttrs = isLink
 >
   {IconLeft && <IconLeft class="size-4" aria-hidden="true" />}
   <span>{label}</span>
-  {IconRight && <IconRight class="size-4" aria-hidden="true" />}
+  {
+    IconRight && (
+      <IconRight
+        class="size-4 transition-transform motion-safe:group-hover:translate-x-1 motion-safe:group-focus-visible:translate-x-1"
+        aria-hidden="true"
+      />
+    )
+  }
 </Tag>

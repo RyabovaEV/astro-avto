@@ -3,41 +3,77 @@ import IconTile from "@/components/ui/IconTile.astro";
 import { insurance } from "@/data/insurance/insurance";
 import { warnIfInsuranceExpiring } from "@/scripts/checkInsuranceActuality";
 import { formatDate, toISODate } from "@/scripts/formatDate";
+import { ChevronDown } from "lucide-astro";
 
 warnIfInsuranceExpiring(insurance);
 
 const number = insurance.number;
+const insurer = insurance.insurer;
 const dateBegin = formatDate(insurance.dateBegin);
 const dateEnd = formatDate(insurance.dateEnd);
 ---
 
 <section
-  aria-label="Страхование перевозчика"
-  class="bg-secondary border-border border-y"
+  aria-labelledby="insurance-title"
+  class="from-accent to-surface-tint border-border border-y bg-linear-to-r"
 >
-  <div class="page-container py-7">
-    <div class="flex flex-col items-start gap-7 sm:flex-row">
-      <IconTile icon="Shield" class="bg-card" />
-      <div class="flex flex-col gap-2">
-        <h2 class="text-banner-foreground mb-1 text-lg font-semibold">
-          Страховой полис перевозчика
-        </h2>
-        <p class="text-banner-foreground-muted text-sm">
-          В соответствии с Федеральным законом «Об обязательном страховании
-          гражданской ответственности перевозчика за причинение вреда жизни,
-          здоровью, имуществу пассажиров» с Открытым страховым акционерным
-          обществом «Ингосстрах», находящемуся по адресу: 196066,
-          Санкт-Петербург, пр. Московский, д. 155, заключены следующие договоры:
-        </p>
-        <p class="text-banner-foreground-muted text-sm">
-          ООО «АВТО»: № {number}, <span
+  <div class="page-container py-5">
+    <div class="flex flex-col items-start gap-3 sm:flex-row sm:gap-4">
+      <IconTile icon="ShieldCheck" class="bg-card shadow-soft p-3" size="sm" />
+      <div class="flex flex-col items-start justify-start gap-1.5">
+        <div class="flex flex-wrap items-center gap-3">
+          <h2
             class="text-banner-foreground text-base font-semibold"
-            >Срок страхования с <time datetime={toISODate(insurance.dateBegin)}
-              >{dateBegin}</time
-            > по <time datetime={toISODate(insurance.dateEnd)}>{dateEnd}</time
+            id="insurance-title"
+          >
+            Страховой полис перевозчика
+          </h2>
+          <span
+            class="text-success border-success/20 bg-success-soft inline-block rounded-full border px-3 py-0.5 text-xs font-normal"
+            >Действует до <time datetime={toISODate(insurance.dateEnd)}>
+              {dateEnd}</time
             ></span
           >
+        </div>
+
+        <p class="text-banner-foreground-muted text-sm">
+          ООО «АВТО» · {insurer}· Полис <span
+            class="font-bold whitespace-nowrap">№ {number}</span
+          >
         </p>
+
+        <details class="group">
+          <summary
+            class="focus-ring flex w-fit cursor-pointer list-none items-center justify-start gap-2 py-1 hover:underline [&::-webkit-details-marker]:hidden"
+          >
+            <span class="text-primary text-sm font-semibold"
+              >Подробнее о договоре</span
+            >
+            <ChevronDown
+              class="text-primary size-4 shrink-0 transition-transform group-open:rotate-180"
+              aria-hidden="true"
+            />
+          </summary>
+          <div class="mt-2 flex max-w-3xl flex-col gap-2">
+            <p class="text-banner-foreground-muted text-sm">
+              В соответствии с Федеральным законом «Об обязательном страховании
+              гражданской ответственности перевозчика за причинение вреда жизни,
+              здоровью, имуществу пассажиров» с Открытым страховым акционерным
+              обществом «Ингосстрах», находящемуся по адресу: 196066,
+              Санкт-Петербург, пр. Московский, д. 155, заключены следующие
+              договоры:
+            </p>
+            <p class="text-banner-foreground-muted text-sm">
+              ООО «АВТО»: № {number}, <span
+                >Срок страхования с <time
+                  datetime={toISODate(insurance.dateBegin)}>{dateBegin}</time
+                > по <time datetime={toISODate(insurance.dateEnd)}
+                  >{dateEnd}</time
+                ></span
+              >
+            </p>
+          </div>
+        </details>
       </div>
     </div>
   </div>
