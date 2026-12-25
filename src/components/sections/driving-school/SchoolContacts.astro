@@ -20,10 +20,13 @@ const { phones, workingHours, lunchBreak } = Astro.props as Props;
       {
         phones.map((p) => (
           <li class="flex items-center gap-2">
-            <PhoneIcon class="text-primary size-4" aria-hidden="true" />
+            <PhoneIcon
+              class="text-primary size-4 shrink-0"
+              aria-hidden="true"
+            />
             <a
               href={`tel:${cleanPhoneNumber(p.phone)}`}
-              class="text-link-menu hover:text-primary focus-ring text-sm font-medium"
+              class="text-link-menu hover:text-primary focus-ring text-sm font-medium whitespace-nowrap"
             >
               <span class="sr-only">{p.label}:</span> {p.phone}
             </a>
